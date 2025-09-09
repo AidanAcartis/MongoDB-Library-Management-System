@@ -44,9 +44,9 @@ function BookDetail() {
               <p className="text-gray-700 mb-2">
                 <strong>Stock:</strong> {book.stock}
               </p>
-              {/* <p className="text-gray-700">
+              <p className="text-gray-700">
                 <strong>Available:</strong> {book.available ? 'Yes' : 'No'}
-              </p> */}
+              </p>
             </div>
           </div>
         </div>

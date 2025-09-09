@@ -17,12 +17,14 @@ export default function Home() {
   }, []);
 
   return (
-    <div className="p-4">
-        <h1 className="text-2xl font-bold mb-4 text-black">Library</h1>
+    <div className="p-4 flex flex-col items-center">
+        {/* Titre centré */}
+        <h2 className="text-2xl font-bold mb-6 text-center text-black">Library Management</h2>
 
-        {/* <BookForm onSaved={loadBooks} /> */}
-
-        <BookList books={books} onDeleted={loadBooks} />
+        {/* BookList remonté plus haut */}
+        <div className="w-full max-w-6xl -mt-20">
+            <BookList books={books} onDeleted={loadBooks} />
+        </div>
     </div>
 
   );

@@ -57,14 +57,14 @@ function BookUpdate() {
   }
 
   return (
-    <section className="py-1 bg-blueGray-50">
-      <div className="w-full xl:w-8/12 mb-12 xl:mb-0 px-4 mx-auto mt-24">
-        <div className="relative flex flex-col min-w-0 break-words bg-white w-full mb-6 shadow-lg rounded">
+    <section className="min-h-screen flex items-center justify-center bg-blueGray-50">
+      <div className="w-full max-w-3xl p-6 ml-50">
+        <div className="bg-white shadow-lg rounded-lg p-8">
           <form
             onSubmit={handleSubmit}
-            className="p-6 space-y-4 bg-white shadow-md rounded-lg max-w-lg mx-auto mt-10 text-black"
+            className="space-y-4 text-black"
           >
-            <h2 className="text-xl font-bold text-black">Update Book</h2>
+            <h2 className="text-2xl font-bold text-center mb-4">Update Book</h2>
 
             <input
               name="title"
@@ -132,7 +132,7 @@ function BookUpdate() {
 
             <button
               type="submit"
-              className="w-full bg-blue-500 text-white py-2 rounded hover:bg-blue-600 transition"
+              className="w-full bg-blue-500 py-2 rounded hover:bg-blue-600 transition text-black"
             >
               Save Changes
             </button>

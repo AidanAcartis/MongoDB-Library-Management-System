@@ -46,19 +46,19 @@ export default function BookForm({ book = {}, onSaved }) {
 
   return (
     <section className="py-1 bg-blueGray-50">
-      <div className="w-full xl:w-8/12 mb-12 xl:mb-0 px-4 mx-auto mt-24">
+      <div className="w-full xl:w-8/12 mb-12 xl:mb-0 px-4 mx-auto mt-24 text-black">
         <div className="relative flex flex-col min-w-0 break-words bg-white w-full mb-6 shadow-lg rounded">
-          
+          <h2 className="text-2xl font-bold text-center mb-4">Add Book</h2>
           <form
             onSubmit={handleSubmit}
-            className="space-y-2 p-4 border border-gray-300 rounded bg-white"
+            className="space-y-2 p-4 border border-gray-100 rounded bg-white"
           >
             <input
               type="text"
               placeholder="Titre"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="border border-gray-300 p-2 w-full rounded text-black placeholder-gray-400"
+              className="border border-black p-2 w-full rounded text-black placeholder-gray-400"
               required
             />
             <input
@@ -66,26 +66,26 @@ export default function BookForm({ book = {}, onSaved }) {
               placeholder="Auteur"
               value={author}
               onChange={(e) => setAuthor(e.target.value)}
-              className="border border-gray-300 p-2 w-full rounded text-black placeholder-gray-400"
+              className="border border-black p-2 w-full rounded text-black placeholder-gray-400"
             />
             <input
               type="text"
               placeholder="Catégorie"
               value={category}
               onChange={(e) => setCategory(e.target.value)}
-              className="border border-gray-300 p-2 w-full rounded text-black placeholder-gray-400"
+              className="border border-black p-2 w-full rounded text-black placeholder-gray-400"
             />
             <input
               type="date"
               value={publishedDate}
               onChange={(e) => setPublishedDate(e.target.value)}
-              className="border border-gray-300 p-2 w-full rounded text-black placeholder-gray-400"
+              className="border border-black p-2 w-full rounded text-black placeholder-gray-400"
             />
             <textarea
               placeholder="Description"
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              className="border border-gray-300 p-2 w-full rounded text-black placeholder-gray-400"
+              className="border border-black p-2 w-full rounded text-black placeholder-gray-400"
             />
             <input
               type="number"
@@ -93,7 +93,7 @@ export default function BookForm({ book = {}, onSaved }) {
               value={stock}
               onChange={(e) => setStock(Number(e.target.value))}
               min="1"
-              className="border border-gray-300 p-2 w-full rounded text-black placeholder-gray-400"
+              className="border border-black p-2 w-full rounded text-black placeholder-gray-400"
               required
             />
             <label className="flex items-center space-x-2 text-black">

@@ -1,7 +1,10 @@
 import { useState } from "react";
 import { createBook, updateBook } from "../utils/api";
+import { useNavigate } from "react-router-dom";
 
 export default function BookForm({ book = {}, onSaved }) {
+  const navigate = useNavigate();
+
   const [title, setTitle] = useState(book.title || "");
   const [author, setAuthor] = useState(book.author || "");
   const [description, setDescription] = useState(book.description || "");
@@ -37,6 +40,7 @@ export default function BookForm({ book = {}, onSaved }) {
   setStock(1);
   setCategory("");
   setPublishedDate("");
+  navigate("/books");
 };
 
 

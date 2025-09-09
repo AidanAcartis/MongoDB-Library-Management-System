@@ -12,7 +12,7 @@ export default function SearchBar({ search, setSearch }) {
         placeholder="Search by ID, title or author..."
         value={search}
         onChange={(e) => setSearch(e.target.value)}
-        className="border rounded pl-8 pr-2 py-1 w-full text-black focus:outline-none focus:ring-2 focus:ring-indigo-500"
+        className="border text-sm rounded pl-8 pr-2 py-1 w-full text-black focus:outline-none focus:ring-2 focus:ring-indigo-500"
       />
     </div>
   );

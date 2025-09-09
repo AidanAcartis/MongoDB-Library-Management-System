@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { deleteBook } from "../utils/api";
 import { useState } from "react";
 import SearchBar from "../components/SearchBar";
+import { BiPlus } from "react-icons/bi";
 
 function BookList({ books, onDeleted }) {
   const [categoryFilter, setCategoryFilter] = useState("");
@@ -67,6 +68,14 @@ function BookList({ books, onDeleted }) {
                             <option value="true">Available</option>
                             <option value="false">Unavailable</option>
                           </select>
+                          <Link
+                            to="/books/add"
+                            className="bg-white text-black font-bold px-4 py-2 rounded hover:bg-gray-200 flex items-center space-x-2"
+                          >
+                            <span>Add</span>
+                            <BiPlus size={20} />
+                          </Link>
+
                         </div>
                   </div>
               </div>
@@ -106,11 +115,17 @@ function BookList({ books, onDeleted }) {
                                 Details
                               </Link>
                               <button
-                                className="font-medium bg-red-500 py-1 px-4 rounded-full text-white"
+                                className="inline-flex items-center justify-center font-medium bg-gray-300 hover:bg-gray-400 py-1 px-4 rounded-md text-white transition-colors border border-gray-400"
                                 onClick={() => handleDelete(book._id)}
                               >
                                 Delete
                               </button>
+                              <Link
+                                className="inline-flex items-center justify-center font-medium bg-gray-300 hover:bg-gray-400 py-1 px-4 rounded-md text-white transition-colors border border-gray-400"
+                                to={`/books/update/${book._id}`}
+                              >
+                                Update
+                              </Link>
                             </td>
                           </tr>
                         ))}

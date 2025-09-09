@@ -19,8 +19,9 @@ function BookDetail() {
       <h2 className="text-2xl font-bold">{book.title}</h2>
       <p><strong>Author:</strong> {book.author}</p>
       <p><strong>Description:</strong> {book.description}</p>
-      <p><strong>Genre:</strong> {book.genre}</p>
+      <p><strong>Category:</strong> {book.category}</p>
       <p><strong>Published:</strong> {book.publishedDate ? new Date(book.publishedDate).toLocaleDateString() : 'N/A'}</p>
+      <p><strong>Stock:</strong> {book.stock}</p>
       <p><strong>Available:</strong> {book.available ? 'Yes' : 'No'}</p>
     </div>
   );

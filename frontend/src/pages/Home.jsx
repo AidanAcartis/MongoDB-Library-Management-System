@@ -20,7 +20,7 @@ export default function Home() {
     <div className="p-4">
         <h1 className="text-2xl font-bold mb-4 text-black">Library</h1>
 
-        <BookForm onSaved={loadBooks} />
+        {/* <BookForm onSaved={loadBooks} /> */}
 
         <BookList books={books} onDeleted={loadBooks} />
     </div>

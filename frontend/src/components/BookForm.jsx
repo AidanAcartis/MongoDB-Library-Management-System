@@ -41,63 +41,77 @@ export default function BookForm({ book = {}, onSaved }) {
 
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-2 p-4 border border-gray-300 rounded mb-4 bg-white">
-        <input
-            type="text"
-            placeholder="Titre"
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
-            className="border border-gray-300 p-2 w-full rounded text-black placeholder-gray-400"
-            required
-        />
-        <input
-            type="text"
-            placeholder="Auteur"
-            value={author}
-            onChange={(e) => setAuthor(e.target.value)}
-            className="border border-gray-300 p-2 w-full rounded text-black placeholder-gray-400"
-        />
-        <input
-          type="text"
-          placeholder="category"
-          value={category}
-          onChange={(e) => setCategory(e.target.value)}
-          className="border border-gray-300 p-2 w-full rounded text-black placeholder-gray-400"
-        />
-        {/* Date de publication */}
-        <input
-          type="date"
-          value={publishedDate}
-          onChange={(e) => setPublishedDate(e.target.value)}
-          className="border border-gray-300 p-2 w-full rounded text-black placeholder-gray-400"
-        />
-        <textarea
-            placeholder="Description"
-            value={description}
-            onChange={(e) => setDescription(e.target.value)}
-            className="border border-gray-300 p-2 w-full rounded text-black placeholder-gray-400"
-        />
-        <input
-        type="number"
-        placeholder="Stock"
-        value={stock}
-        onChange={(e) => setStock(Number(e.target.value))}
-        min="1"
-        className="border border-gray-300 p-2 w-full rounded text-black placeholder-gray-400"
-        required
-      />
-      <label className="flex items-center space-x-2 text-black">
-        <input
-          type="checkbox"
-          checked={available}
-          onChange={(e) => setAvailable(e.target.checked)}
-          className="h-4 w-4"
-        />
-        <span>Disponible</span>
-      </label>
-        <button type="submit" className="bg-blue-500 text-black px-4 py-2 rounded hover:bg-blue-600">
-            {book._id ? "Modifier" : "Ajouter"}
-        </button>
-    </form>
+    <section className="py-1 bg-blueGray-50">
+      <div className="w-full xl:w-8/12 mb-12 xl:mb-0 px-4 mx-auto mt-24">
+        <div className="relative flex flex-col min-w-0 break-words bg-white w-full mb-6 shadow-lg rounded">
+          
+          <form
+            onSubmit={handleSubmit}
+            className="space-y-2 p-4 border border-gray-300 rounded bg-white"
+          >
+            <input
+              type="text"
+              placeholder="Titre"
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              className="border border-gray-300 p-2 w-full rounded text-black placeholder-gray-400"
+              required
+            />
+            <input
+              type="text"
+              placeholder="Auteur"
+              value={author}
+              onChange={(e) => setAuthor(e.target.value)}
+              className="border border-gray-300 p-2 w-full rounded text-black placeholder-gray-400"
+            />
+            <input
+              type="text"
+              placeholder="Catégorie"
+              value={category}
+              onChange={(e) => setCategory(e.target.value)}
+              className="border border-gray-300 p-2 w-full rounded text-black placeholder-gray-400"
+            />
+            <input
+              type="date"
+              value={publishedDate}
+              onChange={(e) => setPublishedDate(e.target.value)}
+              className="border border-gray-300 p-2 w-full rounded text-black placeholder-gray-400"
+            />
+            <textarea
+              placeholder="Description"
+              value={description}
+              onChange={(e) => setDescription(e.target.value)}
+              className="border border-gray-300 p-2 w-full rounded text-black placeholder-gray-400"
+            />
+            <input
+              type="number"
+              placeholder="Stock"
+              value={stock}
+              onChange={(e) => setStock(Number(e.target.value))}
+              min="1"
+              className="border border-gray-300 p-2 w-full rounded text-black placeholder-gray-400"
+              required
+            />
+            <label className="flex items-center space-x-2 text-black">
+              <input
+                type="checkbox"
+                checked={available}
+                onChange={(e) => setAvailable(e.target.checked)}
+                className="h-4 w-4"
+              />
+              <span>Disponible</span>
+            </label>
+            <button
+              type="submit"
+              className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600"
+            >
+              {book._id ? "Modifier" : "Ajouter"}
+            </button>
+          </form>
+
+        </div>
+      </div>
+    </section>
+
   );
 }

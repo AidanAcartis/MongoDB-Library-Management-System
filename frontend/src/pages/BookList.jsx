@@ -3,11 +3,15 @@ import { deleteBook } from "../utils/api";
 import { useState } from "react";
 import SearchBar from "../components/SearchBar";
 import { BiPlus } from "react-icons/bi";
+import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 
 function BookList({ books, onDeleted }) {
   const [categoryFilter, setCategoryFilter] = useState("");
   const [availabilityFilter, setAvailabilityFilter] = useState("");
   const [search, setSearch] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
+
+  const itemsPerPage = 5;
 
   const handleDelete = async (id) => {
     await deleteBook(id);
@@ -30,6 +34,13 @@ function BookList({ books, onDeleted }) {
 
     return matchCategory && matchAvailability && matchSearch;
   });
+
+   // Pagination
+  const totalPages = Math.ceil(filteredBooks.length / itemsPerPage);
+  const paginatedBooks = filteredBooks.slice(
+    (currentPage - 1) * itemsPerPage,
+    currentPage * itemsPerPage
+  );
 
   return (
     <section className="py-1 bg-blueGray-50">
@@ -103,7 +114,7 @@ function BookList({ books, onDeleted }) {
                       </thead>
 
                       <tbody>
-                        {filteredBooks.map((book, index) => (
+                        {paginatedBooks.map((book, index) => (
                           <tr key={book._id}>
                             <td className="border-t px-6 py-4 text-xs text-black">{index + 1}</td>
                             <td className="border-t px-6 py-4 text-xs text-black">{book.title}</td>
@@ -131,6 +142,27 @@ function BookList({ books, onDeleted }) {
                         ))}
                       </tbody>
                   </table>
+                  {/* Pagination */}
+                  <div className="flex justify-center items-center mt-4 space-x-4">
+                    <button
+                      disabled={currentPage === 1}
+                      onClick={() => setCurrentPage((prev) => prev - 1)}
+                      className="w-10 h-10 flex items-center justify-center bg-black text-white rounded-full disabled:opacity-50 hover:bg-gray-800"
+                    >
+                      <FiChevronLeft size={20} />
+                    </button>
+
+                    <span className="mx-2 text-black">Page {currentPage} / {totalPages}</span>
+
+                    <button
+                      disabled={currentPage === totalPages}
+                      onClick={() => setCurrentPage((prev) => prev + 1)}
+                      className="w-10 h-10 flex items-center justify-center bg-black text-white rounded-full disabled:opacity-50 hover:bg-gray-800"
+                    >
+                      <FiChevronRight size={20} />
+                    </button>
+                  </div>
+
               </div>
           </div>
       </div>

@@ -1,16 +1,23 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
+import { getImgUrl } from '../utils/getImgUrl';
+import { getBook } from '../utils/api';
 
 function BookDetail() {
   const { id } = useParams();
   const [book, setBook] = useState(null);
 
   useEffect(() => {
-    fetch(`http://localhost:5000/api/books/${id}`)
-      .then(res => res.json())
-      .then(data => setBook(data))
-      .catch(err => console.error(err));
-  }, [id]);
+  const loadBook = async () => {
+    try {
+      const data = await getBook(id);
+      setBook(data.book ? data.book : data);
+    } catch (err) {
+      console.error(err);
+    }
+  };
+  loadBook();
+}, [id]);
 
   if (!book) return <div className="text-grey-600 p-4">Loading...</div>;
 
@@ -20,14 +27,15 @@ function BookDetail() {
           <h2 className="text-2xl font-bold text-center mb-4 text-black">{book.title}</h2>
 
           <div className="space-y-4">
-            {/* <div className="mb-6">
-              <img
-                src={`${getImgUrl(book.coverImage)}`}
-                alt={book.title}
-                className="mx-auto mb-8 rounded"
-              />
-            </div> */}
-
+            <div className="mb-6">
+              {book.coverImage && (
+                <img
+                  src={`http://localhost:5000${book.coverImage}`}
+                  alt={book.title}
+                  className="mx-auto mb-8 rounded max-h-96"
+                />
+              )}
+            </div>
             <div className="mb-5">
               <p className="text-gray-700 mb-2">
                 <strong>Author:</strong> {book.author || 'admin'}

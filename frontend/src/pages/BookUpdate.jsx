@@ -4,6 +4,7 @@ import { getBook, updateBook } from "../utils/api";
 
 function BookUpdate() {
   const { id } = useParams();
+  const [imageFile, setImageFile] = useState(null);
   const navigate = useNavigate();
   const [loading, setLoading] = useState(true);
   const [formData, setFormData] = useState({
@@ -47,14 +48,38 @@ function BookUpdate() {
   };
 
   const handleSubmit = async (e) => {
-    e.preventDefault();
-    await updateBook(id, formData);
+  e.preventDefault();
+
+  const data = new FormData();
+  data.append("title", formData.title);
+  data.append("author", formData.author);
+  data.append("description", formData.description);
+  data.append("category", formData.category);
+  data.append("available", formData.available);
+  data.append("stock", formData.stock);
+  data.append("publishedDate", formData.publishedDate);
+
+  if (imageFile) {
+    data.append("coverImage", imageFile);
+  }
+
+  try {
+    await updateBook(id, data);
     navigate("/"); // retour à la liste après update
-  };
+  } catch (err) {
+    console.error("Erreur lors de la mise à jour:", err);
+  }
+};
+
 
   if (loading) {
     return <p className="text-center text-gray-600 mt-10">Loading book data...</p>;
   }
+
+  const handleFileChange = (e) => {
+    const file = e.target.files[0];
+    if (file) setImageFile(file);
+  };
 
   return (
     <section className="min-h-screen flex items-center justify-center bg-blueGray-50">
@@ -74,6 +99,24 @@ function BookUpdate() {
               className="w-full border px-3 py-2 rounded"
               required
             />
+
+            <input 
+              type="file" 
+              accept="image/*" 
+              onChange={handleFileChange} 
+              className="border border-black p-2 w-full rounded text-black" 
+            />
+            {imageFile && 
+              <div 
+                className="my-4"
+              >
+                <img 
+                  src={URL.createObjectURL(imageFile)}
+                  alt="aperçu" 
+                  className="mb-4 max-h-64 rounded" 
+                />
+              </div>
+            }
 
             <input
               name="author"

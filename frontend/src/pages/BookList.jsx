@@ -4,6 +4,7 @@ import { useState } from "react";
 import SearchBar from "../components/SearchBar";
 import { BiPlus } from "react-icons/bi";
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
+import { getImgUrl } from "../utils/getImgUrl";
 
 function BookList({ books, onDeleted }) {
   const [categoryFilter, setCategoryFilter] = useState("");
@@ -102,6 +103,9 @@ function BookList({ books, onDeleted }) {
                                   Book Title
                               </th>
                               <th className="px-6 bg-blueGray-50 text-black align-middle border border-solid border-blueGray-100 py-3 text-xs uppercase border-l-0 border-r-0 whitespace-nowrap font-semibold text-left">
+                                  Cover
+                              </th>
+                              <th className="px-6 bg-blueGray-50 text-black align-middle border border-solid border-blueGray-100 py-3 text-xs uppercase border-l-0 border-r-0 whitespace-nowrap font-semibold text-left">
                                   Author
                               </th>
                               <th className="px-6 bg-blueGray-50 text-black align-middle border border-solid border-blueGray-100 py-3 text-xs uppercase border-l-0 border-r-0 whitespace-nowrap font-semibold text-left">
@@ -116,8 +120,20 @@ function BookList({ books, onDeleted }) {
                       <tbody>
                         {paginatedBooks.map((book, index) => (
                           <tr key={book._id}>
-                            <td className="border-t px-6 py-4 text-xs text-black">{index + 1}</td>
+                            <td className="border-t px-6 font-bold py-4 text-xs text-black">{book._id}</td>
                             <td className="border-t px-6 py-4 text-xs text-black">{book.title}</td>
+                            <td className="border-t px-6 py-4 text-xs text-black">
+                                <div>
+                                    {book.coverImage && (
+                                      <img
+                                        src={getImgUrl(book.coverImage)}
+                                        alt={book.title}
+                                        className="w-16 h-20 object-cover rounded"
+                                      />
+                                    )}
+                                    <span>{book.title}</span>
+                                </div>
+                            </td>
                             <td className="border-t px-6 py-4 text-xs text-black">{book.author}</td>
                             <td className="border-t px-6 py-4 text-xs text-black">{book.category}</td>
                             <td className="border-t px-6 py-4 text-xs text-black">{book.available ? "Yes" : "No"}</td>

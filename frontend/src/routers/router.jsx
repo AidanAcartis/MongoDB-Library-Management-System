@@ -1,9 +1,9 @@
 import { createBrowserRouter } from "react-router-dom";
 import App from "../App";
-import Home from "../pages/Home";
-import BookDetail from "../pages/BookDetail";
+import Home from "../pages/admin/Home";
+import BookDetail from "../pages/admin/BookDetail";
 import BookForm from "../components/BookForm";
-import BookUpdate from "../pages/BookUpdate";
+import BookUpdate from "../pages/admin/BookUpdate";
 
 const router = createBrowserRouter([
   {

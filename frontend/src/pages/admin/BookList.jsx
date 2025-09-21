@@ -1,10 +1,10 @@
 import { Link } from "react-router-dom";
-import { deleteBook } from "../utils/api";
+import { deleteBook } from "../../utils/api";
 import { useState } from "react";
-import SearchBar from "../components/SearchBar";
+import SearchBar from "../../components/SearchBar";
 import { BiPlus } from "react-icons/bi";
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
-import { getImgUrl } from "../utils/getImgUrl";
+import { getImgUrl } from "../../utils/getImgUrl";
 
 function BookList({ books, onDeleted }) {
   const [categoryFilter, setCategoryFilter] = useState("");

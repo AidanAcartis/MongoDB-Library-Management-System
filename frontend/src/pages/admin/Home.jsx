@@ -1,8 +1,8 @@
 
 import BookList from "./BookList";
-import { fetchBooks } from "../utils/api";
+import { fetchBooks } from "../../utils/api";
 import { useEffect, useState } from "react";
-import BookForm from "../components/BookForm";
+import BookForm from "../../components/BookForm";
 
 export default function Home() {
   const [books, setBooks] = useState([]);

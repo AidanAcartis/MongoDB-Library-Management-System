@@ -1,0 +1,74 @@
+aidan@aidan-Lenovo-N50-70:~/Documents/lesson/Semestre_pair/Appli_mongo/book-store/frontend/src$ ls
+App.css  App.jsx  assets  components  index.css  main.jsx  pages  routers  utils
+aidan@aidan-Lenovo-N50-70:~/Documents/lesson/Semestre_pair/Appli_mongo/book-store/frontend/src$ ls components/
+BookForm.jsx  SearchBar.jsx
+aidan@aidan-Lenovo-N50-70:~/Documents/lesson/Semestre_pair/Appli_mongo/book-store/frontend/src$ ls pages/
+BookDetail.jsx  BookList.jsx  BookUpdate.jsx  Home.jsx
+aidan@aidan-Lenovo-N50-70:~/Documents/lesson/Semestre_pair/Appli_mongo/book-store/frontend/src$ cat routers/router.jsx 
+import { createBrowserRouter } from "react-router-dom";
+import App from "../App";
+import Home from "../pages/Home";
+import BookDetail from "../pages/BookDetail";
+import BookForm from "../components/BookForm";
+import BookUpdate from "../pages/BookUpdate";
+
+const router = createBrowserRouter([
+  {
+    path: "/",
+    element: <App />,
+    children: [
+      {
+        path: "/",       // Page principale avec formulaire + liste
+        element: <Home />,
+      },
+      {
+        path: "/books/:id", // Page détail livre
+        element: <BookDetail />,
+      },
+      {
+        path: "/books/add",
+        element: <BookForm />
+      },
+      {
+        path: "/books/update/:id",
+        element: <BookUpdate />
+      }
+
+    ],
+  },
+]);
+
+export default router;
+aidan@aidan-Lenovo-N50-70:~/Documents/lesson/Semestre_pair/Appli_mongo/book-store/frontend/src$ cat utils/api.js 
+const API_URL = "http://localhost:5000/api/books";
+
+export const fetchBooks = async () => {
+  const res = await fetch(API_URL);
+  return res.json();
+};
+
+export const getBook = async (id) => {
+  const res = await fetch(`${API_URL}/${id}`);
+  if (!res.ok) throw new Error("Erreur lors de la récupération du livre");
+  return res.json();
+};
+
+export const createBook = async (formData) => {
+  const res = await fetch(API_URL, { method: "POST", body: formData });
+  return res.json();
+};
+
+export const updateBook = async (id, formData) => {
+  const res = await fetch(`${API_URL}/${id}`, {
+    method: "PUT",
+    body: formData, // FormData permet d'envoyer fichiers + champs
+  });
+  if (!res.ok) throw new Error("Erreur lors de la mise à jour du livre");
+  return res.json();
+};
+
+export const deleteBook = async (id) => {
+  const res = await fetch(`${API_URL}/${id}`, { method: "DELETE" });
+  return res.json();
+};
+aidan@aidan-Lenovo-N50-70:~/Documents/lesson/Semestre_pair/Appli_mongo/book-store/frontend/src$ 

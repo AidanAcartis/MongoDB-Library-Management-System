@@ -1,6 +1,6 @@
 import { useParams, useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
-import { getBook, updateBook } from "../utils/api";
+import { getBook, updateBook } from "../../utils/api";
 
 function BookUpdate() {
   const { id } = useParams();

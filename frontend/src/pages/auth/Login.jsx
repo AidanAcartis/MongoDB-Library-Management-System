@@ -1,6 +1,6 @@
 // frontend/src/pages/auth/Login.jsx
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 function Signup() {
   const [email, setEmail] = useState("");
@@ -68,6 +68,14 @@ function Signup() {
             Se connecter
             </button>
         </form>
+
+        {/* Link to Signup */}
+        <p className="mt-4 text-center text-gray-700">
+            No account yet ?{" "}
+            <Link to="/signup" className="text-blue-600 hover:underline">
+            Register
+            </Link>
+        </p>
         {error && <p className="text-red-600 mt-2">{error}</p>}
     </div>
 

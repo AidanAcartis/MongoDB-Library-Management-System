@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { getImgUrl } from '../../utils/getImgUrl';
-import { getBook } from '../../utils/api/books';
+import { getImgUrl } from '../utils/getImgUrl';
+import { getBook } from '../utils/api/books';
 
 function BookDetail() {
   const { id } = useParams();

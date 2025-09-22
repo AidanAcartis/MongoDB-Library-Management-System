@@ -6,7 +6,7 @@ import { BiPlus } from "react-icons/bi";
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import { getImgUrl } from "../../utils/getImgUrl";
 
-function BookList({ books, onDeleted }) {
+function BookManage({ books, onDeleted }) {
   const [categoryFilter, setCategoryFilter] = useState("");
   const [availabilityFilter, setAvailabilityFilter] = useState("");
   const [search, setSearch] = useState("");
@@ -81,7 +81,7 @@ function BookList({ books, onDeleted }) {
                             <option value="false">Unavailable</option>
                           </select>
                           <Link
-                            to="/books/add"
+                            to="/admin/books/add"
                             className="bg-white text-black font-bold px-4 py-2 rounded hover:bg-gray-200 flex items-center space-x-2"
                           >
                             <span>Add</span>
@@ -138,7 +138,7 @@ function BookList({ books, onDeleted }) {
                             <td className="border-t px-6 py-4 text-xs text-black">{book.category}</td>
                             <td className="border-t px-6 py-4 text-xs text-black">{book.available ? "Yes" : "No"}</td>
                             <td className="border-t px-6 py-4 text-xs text-black space-x-4">
-                              <Link className="text-blue-500 hover:text-blue-600" to={`/books/${book._id}`}>
+                              <Link className="text-blue-500 hover:text-blue-600" to={`/admin/books/${book._id}`}>
                                 Details
                               </Link>
                               <button
@@ -149,7 +149,7 @@ function BookList({ books, onDeleted }) {
                               </button>
                               <Link
                                 className="inline-flex items-center justify-center font-medium bg-gray-300 hover:bg-gray-400 py-1 px-4 rounded-md text-white transition-colors border border-gray-400"
-                                to={`/books/update/${book._id}`}
+                                to={`/admin/books/update/${book._id}`}
                               >
                                 Update
                               </Link>
@@ -187,4 +187,4 @@ function BookList({ books, onDeleted }) {
   );
 }
 
-export default BookList;
+export default BookManage;

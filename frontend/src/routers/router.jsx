@@ -8,7 +8,7 @@ import Signup from "../pages/auth/Signup";
 
 // Pages admin
 import HomeAdmin from "../pages/admin/HomeAdmin";
-import BookDetail from "../pages/admin/BookDetail";
+import BookDetail from "../components/BookDetail";
 import BookForm from "../components/BookForm";
 import BookUpdateAdmin from "../pages/admin/BookUpdateAdmin";
 

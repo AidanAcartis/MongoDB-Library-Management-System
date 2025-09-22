@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { deleteBook } from "../../utils/api";
+import { deleteBook } from "../../utils/api/books";
 import { useState } from "react";
 import SearchBar from "../../components/SearchBar";
 import { BiPlus } from "react-icons/bi";

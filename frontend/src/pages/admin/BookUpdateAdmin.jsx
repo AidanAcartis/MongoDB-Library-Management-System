@@ -1,8 +1,8 @@
 import { useParams, useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
-import { getBook, updateBook } from "../../utils/api";
+import { getBook, updateBook } from "../../utils/api/books";
 
-function BookUpdate() {
+function BookUpdateAdmin() {
   const { id } = useParams();
   const [imageFile, setImageFile] = useState(null);
   const navigate = useNavigate();
@@ -186,4 +186,4 @@ function BookUpdate() {
   );
 }
 
-export default BookUpdate;
+export default BookUpdateAdmin;

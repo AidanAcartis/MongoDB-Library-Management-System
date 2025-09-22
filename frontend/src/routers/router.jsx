@@ -1,32 +1,58 @@
+// frontend/src/routers/router.jsx
 import { createBrowserRouter } from "react-router-dom";
 import App from "../App";
-import Home from "../pages/admin/Home";
+
+// Pages publiques (authentification)
+import Login from "../pages/auth/Login";
+import Signup from "../pages/auth/Signup";
+
+// Pages admin
+import HomeAdmin from "../pages/admin/HomeAdmin";
 import BookDetail from "../pages/admin/BookDetail";
 import BookForm from "../components/BookForm";
-import BookUpdate from "../pages/admin/BookUpdate";
+import BookUpdateAdmin from "../pages/admin/BookUpdateAdmin";
 
 const router = createBrowserRouter([
   {
     path: "/",
     element: <App />,
     children: [
+      // --- Auth ---
       {
-        path: "/",       // Page principale avec formulaire + liste
-        element: <Home />,
+        index: true,      
+        element: <Login />,
       },
       {
-        path: "/books/:id", // Page détail livre
-        element: <BookDetail />,
+        path: "login",   // alias
+        element: <Login />,
       },
       {
-        path: "/books/add",
-        element: <BookForm />
+        path: "signup",
+        element: <Signup />,
       },
-      {
-        path: "/books/update/:id",
-        element: <BookUpdate />
-      }
 
+      // --- Admin CRUD ---
+      {
+        path: "admin",
+        children: [
+          {
+            path: "home", // tableau de bord admin
+            element: <HomeAdmin />,
+          },
+          {
+            path: "books/:id", // détails livre
+            element: <BookDetail />,
+          },
+          {
+            path: "books/add", // ajout livre
+            element: <BookForm />,
+          },
+          {
+            path: "books/update/:id", // mise à jour livre
+            element: <BookUpdateAdmin />,
+          },
+        ],
+      },
     ],
   },
 ]);

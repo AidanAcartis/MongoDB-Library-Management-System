@@ -29,12 +29,17 @@ function Signup() {
       // Sauvegarder le token et le rôle dans localStorage
       localStorage.setItem("token", data.token);
       localStorage.setItem("role", data.user.role);
+      localStorage.setItem("user", JSON.stringify({
+        id: data.user._id,
+        name: data.user.name || data.user.firstname,
+        email: data.user.email
+      }));
 
       // Redirection selon le rôle
       if (data.user.role === "admin" || data.user.role === "super-admin") {
         navigate("/admin/home");
       } else {
-        navigate("/"); // ou page user
+        navigate("/users/home"); // ou page user
       }
     } catch (err) {
       setError("Erreur serveur : " + err.message);

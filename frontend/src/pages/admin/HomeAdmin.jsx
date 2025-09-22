@@ -1,8 +1,7 @@
-
-import BookList from "./BookList";
 import { fetchBooks } from "../../utils/api/books";
 import { useEffect, useState } from "react";
 import BookForm from "../../components/BookForm";
+import BookManage from "./BookManage";
 
 export default function HomeAdmin() {
   const [books, setBooks] = useState([]);
@@ -23,7 +22,7 @@ export default function HomeAdmin() {
 
         {/* BookList remonté plus haut */}
         <div className="w-full max-w-6xl -mt-20">
-            <BookList books={books} onDeleted={loadBooks} />
+            <BookManage books={books} onDeleted={loadBooks} />
         </div>
     </div>
 

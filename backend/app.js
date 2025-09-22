@@ -4,6 +4,8 @@ const connectDB = require('./config/db');
 const bookRoutes = require('./routes/bookRoutes');
 const authRoutes = require('./routes/authRoutes');   
 const userRoutes = require('./routes/userRoutes');
+const loanRoutes = require('./routes/loanRoutes');
+const notifRoutes = require('./routes/notifRoutes');
 require('dotenv').config();
 const path = require('path');
 
@@ -21,5 +23,7 @@ app.use('/uploads', express.static(path.join(__dirname, 'public/uploads')));
 app.use('/api/books', bookRoutes);
 app.use('/api/auth', authRoutes);   
 app.use('/api/users', userRoutes); 
+app.use('/api/loans', loanRoutes);
+app.use('/api/notifs', notifRoutes);
 
 module.exports = app;

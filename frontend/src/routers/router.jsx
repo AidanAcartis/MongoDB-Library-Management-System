@@ -11,6 +11,8 @@ import HomeAdmin from "../pages/admin/HomeAdmin";
 import BookDetail from "../components/BookDetail";
 import BookForm from "../components/BookForm";
 import BookUpdateAdmin from "../pages/admin/BookUpdateAdmin";
+import HomePage from "../pages/users/HomePage";
+import LoanPage from "../pages/users/LoanPage";
 
 const router = createBrowserRouter([
   {
@@ -50,6 +52,25 @@ const router = createBrowserRouter([
           {
             path: "books/update/:id", // mise à jour livre
             element: <BookUpdateAdmin />,
+          },
+        ],
+      },
+
+      // --- User ---
+      {
+        path: "users",
+        children: [
+          {
+            path: "home",
+            element: <HomePage />,
+          },
+          {
+            path: "books/:id", // détails livre
+            element: <BookDetail />,
+          },
+          {
+            path: "notifLoan/new/:bookId", // détails livre
+            element: <LoanPage />,
           },
         ],
       },

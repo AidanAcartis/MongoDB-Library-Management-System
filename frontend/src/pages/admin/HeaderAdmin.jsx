@@ -1,0 +1,102 @@
+// src/components/HeaderAdmin.jsx
+import { useEffect, useState } from "react";
+import { Menu, LogIn, LogOut, Bell, HelpCircle } from "lucide-react";
+import { NavLink, useNavigate } from "react-router-dom";
+import { fetchNotifs, markNotifsAsSeen } from "../../utils/api/notifs";
+
+
+export default function HeaderAdmin({ onLogin, onLogout, onHelp }) {
+  const [notifCount, setNotifCount] = useState(0);
+  const navigate = useNavigate();
+
+  // Charger les notifs au montage
+  useEffect(() => {
+    const loadNotifs = async () => {
+      try {
+        const data = await fetchNotifs();
+        // Compter uniquement les notifs non vues
+        const unseen = data.filter((n) => n.confirmation === "unseen");
+        setNotifCount(unseen.length);
+      } catch (err) {
+        console.error("Erreur fetch notifs:", err);
+      }
+    };
+
+    loadNotifs();
+  }, []);
+
+  const handleNotifClick = async () => {
+  try {
+    await markNotifsAsSeen();
+    setNotifCount(0);
+  } catch (err) {
+    console.error(err);
+  } finally {
+    navigate("/admin/notifs");
+  }
+};
+
+const handleLoginClick = async () => {
+  navigate("/login");
+}
+
+  return (
+  <header className="fixed top-0 left-0 w-full bg-white shadow-md p-4 flex items-center justify-between z-50">
+    {/* Burger + Menu */}
+    <div className="flex items-center gap-6">
+      <button className="p-2 rounded hover:bg-gray-100">
+        <Menu className="h-6 w-6 text-gray-700" />
+      </button>
+
+      <nav className="flex gap-6">
+        <NavLink
+          to="/admin/home"
+          className={({ isActive }) =>
+            `font-medium ${isActive ? "text-blue-600" : "text-gray-700"}`
+          }
+        >
+          Dashboard
+        </NavLink>
+
+        <NavLink
+          to="/admin/reports"
+          className={({ isActive }) =>
+            `font-medium ${isActive ? "text-blue-600" : "text-gray-700"}`
+          }
+        >
+          Reports & Stats
+        </NavLink>
+      </nav>
+    </div>
+
+    <div className="flex items-center gap-4">
+      <button
+        onClick={handleNotifClick}
+        className="relative p-2 rounded hover:bg-gray-100"
+      >
+        <Bell className="h-6 w-6 text-gray-700" />
+        {notifCount > 0 && (
+          <span className="absolute -top-1 -right-1 bg-red-600 text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center">
+            {notifCount}
+          </span>
+        )}
+      </button>
+
+      <button onClick={onHelp} className="p-2 rounded hover:bg-gray-100">
+        <HelpCircle className="h-6 w-6 text-gray-700" />
+      </button>
+
+      <button 
+        onClick={handleLoginClick} 
+        className="p-2 rounded hover:bg-gray-100"
+      >
+        <LogIn className="h-6 w-6 text-gray-700" />
+      </button>
+
+      <button onClick={onLogout} className="p-2 rounded hover:bg-gray-100">
+        <LogOut className="h-6 w-6 text-gray-700" />
+      </button>
+    </div>
+  </header>
+  );
+}

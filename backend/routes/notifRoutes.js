@@ -1,20 +1,21 @@
 const express = require('express');
 const router = express.Router();
-const path = require('path');
 const {
   getNotifs,
   getNotif,
   createNotif,
   updateNotif,
-  deleteNotif
+  deleteNotif,
+  markAllNotifsAsSeen, // ⚡ ajouter la fonction du controller
 } = require('../controllers/notifController');
-
 
 router.get('/', getNotifs);
 router.get('/:id', getNotif);
-router.post('/', createNotif); // Upload image
+router.post('/', createNotif);
 router.put('/:id', updateNotif);
 router.delete('/:id', deleteNotif);
 
-module.exports = router;
+// ⚡ Endpoint pour marquer toutes les notifications comme vues
+router.put("/markAsSeen", markAllNotifsAsSeen);
 
+module.exports = router;

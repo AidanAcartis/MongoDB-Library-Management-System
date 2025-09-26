@@ -2,7 +2,6 @@
 import BookList from "./BookList";
 import { fetchBooks } from "../../utils/api/books";
 import { useEffect, useState } from "react";
-import Header from "./Header";
 
 export default function HomePage() {
   const [books, setBooks] = useState([]);
@@ -17,24 +16,14 @@ export default function HomePage() {
   }, []);
 
   return (
-    <div className="flex flex-col items-center w-full">
-      <Header 
-        onLogin={() => console.log("Login clicked")}
-        onLogout={() => console.log("Logout clicked")}
-        onNotif={() => console.log("Notifications clicked")}
-        onHelp={() => console.log("Help clicked")}
-      />
+    <div className="p-4 flex flex-col items-center">
+        {/* Titre centré */}
+        <h2 className="text-2xl font-bold mb-6 text-center text-black">All books</h2>
 
-      {/* Contenu principal */}
-      <div className="p-4 flex flex-col items-center w-full">
-        <h2 className="text-2xl font-bold mb-6 text-center text-black">
-          All books
-        </h2>
-
+        {/* BookList remonté plus haut */}
         <div className="w-full max-w-6xl -mt-20">
-          <BookList books={books} onDeleted={loadBooks} />
+            <BookList books={books} onDeleted={loadBooks} />
         </div>
-      </div>
     </div>
 
   );

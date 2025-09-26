@@ -1,0 +1,17 @@
+[
+  { "nom": "Rakoto", "prenom": "Jean", "email": "jean.rakoto@example.com", "password": "Password123!" },
+  { "nom": "Andrianarisoa", "prenom": "Marie", "email": "marie.andrianarisoa@example.com", "password": "Marie2025!" },
+  { "nom": "Rajaonarivelo", "prenom": "Hery", "email": "hery.rajaonarivelo@example.com", "password": "HerySecure1" },
+  { "nom": "Rabe", "prenom": "Faly", "email": "faly.rabe@example.com", "password": "FalyPass99" },
+  { "nom": "Razafindrakoto", "prenom": "Nina", "email": "nina.razafindrakoto@example.com", "password": "Nina2025!" },
+  { "nom": "Ratsimbazafy", "prenom": "Paul", "email": "paul.ratsimbazafy@example.com", "password": "Paul1234!" },
+  { "nom": "Rakotomamonjy", "prenom": "Sofia", "email": "sofia.rakotomamonjy@example.com", "password": "SofiaSecure7" },
+  { "nom": "Raharimalala", "prenom": "David", "email": "david.raharimalala@example.com", "password": "David2025!" },
+  { "nom": "Andriamihaja", "prenom": "Lina", "email": "lina.andriamihaja@example.com", "password": "LinaPass88" },
+  { "nom": "Rakotomalala", "prenom": "Eric", "email": "eric.rakotomalala@example.com", "password": "EricSecure2" },
+  { "nom": "Ravelojaona", "prenom": "Fanja", "email": "fanja.ravelojaona@example.com", "password": "Fanja2025!" },
+  { "nom": "Rasoa", "prenom": "Kevin", "email": "kevin.rasoa@example.com", "password": "KevinPass9" },
+  { "nom": "Randrianarisoa", "prenom": "Samantha", "email": "samantha.randrianarisoa@example.com", "password": "Samantha2025!" },
+  { "nom": "Rakotondrabe", "prenom": "Mickael", "email": "mickael.rakotondrabe@example.com", "password": "MickaelSecure3" },
+  { "nom": "Razanamasy", "prenom": "Aina", "email": "aina.razanamasy@example.com", "password": "AinaPass77" }
+]

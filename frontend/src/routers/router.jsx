@@ -7,12 +7,15 @@ import Login from "../pages/auth/Login";
 import Signup from "../pages/auth/Signup";
 
 // Pages admin
-import HomeAdmin from "../pages/admin/HomeAdmin";
 import BookDetail from "../components/BookDetail";
 import BookForm from "../components/BookForm";
 import BookUpdateAdmin from "../pages/admin/BookUpdateAdmin";
 import HomePage from "../pages/users/HomePage";
 import LoanPage from "../pages/users/LoanPage";
+import NotifsPage from "../pages/admin/NotifPage";
+import NotifDetails from "../pages/admin/NotifDetails";
+import Dashboard from "../components/Dashboard";
+import HomeAdmin from "../pages/admin/HomeAdmin";
 
 const router = createBrowserRouter([
   {
@@ -42,6 +45,10 @@ const router = createBrowserRouter([
             element: <HomeAdmin />,
           },
           {
+            path: "reports",
+            element: <Dashboard />,   // ⚡ nouveau
+          },
+          {
             path: "books/:id", // détails livre
             element: <BookDetail />,
           },
@@ -52,6 +59,14 @@ const router = createBrowserRouter([
           {
             path: "books/update/:id", // mise à jour livre
             element: <BookUpdateAdmin />,
+          },
+          {
+            path: "notifs",
+            element: <NotifsPage />,
+          },
+          {
+            path: "notifDetail/:id",
+            element: <NotifDetails />,
           },
         ],
       },
@@ -69,7 +84,7 @@ const router = createBrowserRouter([
             element: <BookDetail />,
           },
           {
-            path: "notifLoan/new/:bookId", // détails livre
+            path: "notifLoan/new/:bookId", // emprunt livre
             element: <LoanPage />,
           },
         ],

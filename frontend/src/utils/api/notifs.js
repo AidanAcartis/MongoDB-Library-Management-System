@@ -35,8 +35,23 @@ export const updateNotif = async (id, formData) => {
 
 //For returned Notif
 export const deleteNotif = async (id) => {
-    const res = await fetch(`${API_URL}/${id}`, {
-        method: "DELETE"
-    });
-    return res.json();
+  const res = await fetch(`${API_URL}/${id}`, { method: "DELETE" });
+  if (!res.ok) throw new Error("Erreur lors de la suppression");
+
+  // Tente de parser en JSON seulement si c’est présent
+  try {
+    return await res.json();
+  } catch {
+    return true; // backend a juste renvoyé 204 No Content
+  }
+};
+
+
+export const markNotifsAsSeen = async () => {
+  const res = await fetch(`${API_URL}/markAsSeen`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+  });
+  if (!res.ok) throw new Error("Erreur lors de la mise à jour des notifications");
+  return res.json();
 };

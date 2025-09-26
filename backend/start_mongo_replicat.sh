@@ -1,5 +1,8 @@
 #!/bin/bash
 
+# Verify
+# sudo lsof -i :27017
+
 # Nettoyage des fichiers de lock (au cas où un arrêt brutal s'est produit)
 rm -f ../../mongo/data/db1/mongod.lock
 rm -f ../../mongo/data/db2/mongod.lock

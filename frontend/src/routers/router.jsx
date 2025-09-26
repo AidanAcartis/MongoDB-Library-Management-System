@@ -14,8 +14,10 @@ import HomePage from "../pages/users/HomePage";
 import LoanPage from "../pages/users/LoanPage";
 import NotifsPage from "../pages/admin/NotifPage";
 import NotifDetails from "../pages/admin/NotifDetails";
-import Dashboard from "../components/Dashboard";
 import HomeAdmin from "../pages/admin/HomeAdmin";
+import Dashboard from "../pages/admin/Dashboard";
+import Graph from "../components/Rapports/GraphLoan";
+import GraphLoan from "../components/Rapports/GraphLoan";
 
 const router = createBrowserRouter([
   {
@@ -47,7 +49,15 @@ const router = createBrowserRouter([
           {
             path: "reports",
             element: <Dashboard />,   // ⚡ nouveau
+            children: [
+              // { path: "books", element: <Graph /> },
+              { path: "loans", element: <GraphLoan /> },
+              // { path: "users", element: <UsersReport /> },
+              // { path: "trends", element: <TrendsReport /> },
+              // { path: "alerts", element: <AlertsReport /> },
+            ],
           },
+          
           {
             path: "books/:id", // détails livre
             element: <BookDetail />,

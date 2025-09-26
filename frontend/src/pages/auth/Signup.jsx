@@ -39,7 +39,7 @@ function Signup() {
   };
 
   return (
-    <div className="max-w-sm mx-auto mt-12 p-6 bg-white rounded shadow">
+    <div className="w-full max-w-sm p-6 bg-white justify-center justify-items mt-30 ml-100 rounded shadow">
       <h2 className="text-2xl font-semibold text-black mb-4">Inscription</h2>
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
         <input

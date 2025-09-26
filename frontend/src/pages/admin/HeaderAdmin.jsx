@@ -43,12 +43,14 @@ const handleLoginClick = async () => {
   return (
   <header className="fixed top-0 left-0 w-full bg-white shadow-md p-4 flex items-center justify-between z-50">
     {/* Burger + Menu */}
-    <div className="flex items-center gap-6">
+    <div className="relative inline-block group">
+      {/* Bouton menu */}
       <button className="p-2 rounded hover:bg-gray-100">
         <Menu className="h-6 w-6 text-gray-700" />
       </button>
 
-      <nav className="flex gap-6">
+      {/* Navigation (visible uniquement au survol du bouton) */}
+      <nav className="absolute left-0 mt-2 flex flex-col gap-2 opacity-0 group-hover:opacity-100 transition-opacity bg-white shadow-lg rounded p-2 z-10">
         <NavLink
           to="/admin/home"
           className={({ isActive }) =>

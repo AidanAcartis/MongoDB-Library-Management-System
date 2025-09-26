@@ -23,7 +23,7 @@ function BookDetail() {
 
   return (
       <div className="min-h-screen flex items-start justify-center bg-blueGray-50 px-4 pt-10">
-        <div className="max-w-2xl w-full bg-white shadow-md p-8 rounded-lg ml-100">
+        <div className="max-w-2xl w-full bg-white shadow-md p-8 rounded-lg ml-70">
           <h2 className="text-2xl font-bold text-center mb-4 text-black">{book.title}</h2>
 
           <div className="space-y-4">

@@ -1,4 +1,4 @@
-// Vérifie que l'utilisateur a le bon rôle pour accéder à une route
+// Checks that the user has the correct role to access a route
 const roleMiddleware = (roles) => {
   return (req, res, next) => {
     if (!req.user) return res.status(401).json({ message: 'Not authenticated' });

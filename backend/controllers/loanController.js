@@ -1,18 +1,18 @@
 const Loan = require('../models/Loan');
 
-// GET all loans (avec populate)
+// GET all loans (with populate)
 const getLoans = async (req, res) => {
   try {
     const loans = await Loan.find()
-      .populate("bookId", "title author coverImage category") // champs utiles du livre
-      .populate("userId", "name email firstname"); // champs utiles du user
+      .populate("bookId", "title author coverImage category") 
+      .populate("userId", "name email firstname"); 
     res.json(loans);
   } catch (err) {
     res.status(500).json({ message: err.message });
   }
 };
 
-// GET single loan (avec populate)
+// GET single loan (with populate)
 const getLoan = async (req, res) => {
   try {
     const loan = await Loan.findById(req.params.id)
@@ -33,7 +33,7 @@ const createLoan = async (req, res) => {
     const newLoan = new Loan(loanData);
     await newLoan.save();
 
-    // on renvoie avec populate directement
+    // we return with populate directly
     const populatedLoan = await Loan.findById(newLoan._id)
       .populate("bookId", "title author coverImage category")
       .populate("userId", "name email firstname");

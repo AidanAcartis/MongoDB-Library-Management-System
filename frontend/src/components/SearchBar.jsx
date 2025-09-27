@@ -1,11 +1,11 @@
 import React from "react";
-import { BiSearch } from "react-icons/bi"; // utiliser react-icons pour la loupe
+import { BiSearch } from "react-icons/bi"; 
 
 export default function SearchBar({ search, setSearch }) {
   return (
-    <div className="relative w-full md:w-1/2"> {/* largeur étendue */}
+    <div className="relative w-full md:w-1/2"> 
       <span className="absolute inset-y-0 left-0 flex items-center pl-2 text-gray-400">
-        <BiSearch size={18} /> {/* icône de loupe */}
+        <BiSearch size={18} /> 
       </span>
       <input
         type="text"

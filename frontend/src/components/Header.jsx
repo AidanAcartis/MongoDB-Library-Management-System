@@ -14,7 +14,7 @@ const handleLoginClick = async () => {
   <header className="fixed top-0 left-0 w-full bg-white shadow-md p-4 flex items-center justify-between z-50">
     {/* Burger + Menu */}
     <div className="relative inline-block group">
-      {/* Bouton menu */}
+      {/* Button menu */}
       <button className="p-2 rounded hover:bg-gray-100">
         <Menu className="h-6 w-6 text-gray-700" />
       </button>

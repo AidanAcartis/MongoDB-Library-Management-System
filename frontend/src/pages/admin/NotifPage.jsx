@@ -12,7 +12,7 @@ export default function NotifPage() {
       setNotifs(Array.isArray(data) ? data : []); // 
     } catch (err) {
       console.error("Erreur lors du fetch des notifs:", err);
-      setNotifs([]); // en cas d’erreur => tableau vide
+      setNotifs([]); // in case of error => empty table
     }
   };
 
@@ -25,7 +25,7 @@ export default function NotifPage() {
       await updateNotif(id, { confirmation: "accepted" });
       loadNotifs();
     } catch (err) {
-      console.error("Erreur Accept:", err);
+      console.error("Accept Error:", err);
     }
   };
 
@@ -34,7 +34,7 @@ export default function NotifPage() {
       await deleteNotif(id);
       loadNotifs();
     } catch (err) {
-      console.error("Erreur Refuse:", err);
+      console.error("Refuse Error:", err);
     }
   };
 

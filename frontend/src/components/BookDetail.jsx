@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { getImgUrl } from '../utils/getImgUrl';
 import { getBook } from '../utils/api/books';
+import { getImgUrl } from '../utils/getImgUrl';
 
 function BookDetail() {
   const { id } = useParams();
@@ -22,7 +22,7 @@ function BookDetail() {
   if (!book) return <div className="text-grey-600 p-4">Loading...</div>;
 
   return (
-      <div className="min-h-screen flex items-start justify-center bg-blueGray-50 px-4 pt-10">
+      <div className="min-h-screen flex items-start justify-center bg-blueGray-50 mt-20 px-4 pt-10">
         <div className="max-w-2xl w-full bg-white shadow-md p-8 rounded-lg ml-70">
           <h2 className="text-2xl font-bold text-center mb-4 text-black">{book.title}</h2>
 
@@ -30,7 +30,7 @@ function BookDetail() {
             <div className="mb-6">
               {book.coverImage && (
                 <img
-                  src={`http://localhost:5000${book.coverImage}`}
+                  src={getImgUrl(book.coverImage)}
                   alt={book.title}
                   className="mx-auto mb-8 rounded max-h-96"
                 />

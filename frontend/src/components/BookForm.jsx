@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { createBook, updateBook } from "../utils/api/books";
 import { useNavigate } from "react-router-dom";
+import { createBook, updateBook } from "../utils/api/books";
 
 export default function BookForm({ book = {} }) {
   const navigate = useNavigate();
@@ -38,10 +38,10 @@ export default function BookForm({ book = {} }) {
         await createBook(formData);
       }
 
-      navigate("/"); // redirection après succès
+      navigate("/"); // redirect after success
     } catch (err) {
-      console.error("Erreur lors de l'envoi :", err);
-      alert("Impossible d'ajouter le livre. Vérifie la console.");
+      console.error("Error sending :", err);
+      alert("Unable to add book. Check console.");
     }
   };
 
@@ -52,10 +52,10 @@ export default function BookForm({ book = {} }) {
 
   return (
     <section className="py-1 bg-blueGray-50">
-      <div className="w-full xl:w-8/12 mb-12 xl:mb-0 px-4 mx-auto mt-24 text-black">
+      <div className="w-full xl:w-8/12 mb-12 xl:mb-0 px-4 mx-auto mt-50 text-black">
         <div className="relative flex flex-col min-w-0 break-words bg-white w-full mb-6 shadow-lg rounded">
           <h2 className="text-2xl font-bold text-center mb-4">
-            {book._id ? "Modifier le livre" : "Ajouter un livre"}
+            {book._id ? "Edit book": "Add a book"}
           </h2>
 
           <form 
@@ -64,7 +64,7 @@ export default function BookForm({ book = {} }) {
           >
             <input 
               type="text" 
-              placeholder="Titre" 
+              placeholder="Title" 
               value={title} 
               onChange={(e) => setTitle(e.target.value)} 
               className="border border-black p-2 w-full rounded text-black" 
@@ -83,7 +83,7 @@ export default function BookForm({ book = {} }) {
               >
                 <img 
                   src={URL.createObjectURL(imageFile)}
-                  alt="aperçu" 
+                  alt="viewed" 
                   className="mb-4 max-h-64 rounded" 
                 />
               </div>
@@ -91,7 +91,7 @@ export default function BookForm({ book = {} }) {
 
             <input 
               type="text" 
-              placeholder="Auteur" 
+              placeholder="Author" 
               value={author} 
               onChange={(e) => setAuthor(e.target.value)} 
               className="border border-black p-2 w-full rounded text-black" 
@@ -99,7 +99,7 @@ export default function BookForm({ book = {} }) {
 
             <input 
               type="text" 
-              placeholder="Catégorie" 
+              placeholder="Category" 
               value={category} 
               onChange={(e) => setCategory(e.target.value)} 
               className="border border-black p-2 w-full rounded text-black" 
@@ -131,9 +131,12 @@ export default function BookForm({ book = {} }) {
             
             <label className="flex items-center space-x-2 text-black">
               <input type="checkbox" checked={available} onChange={(e) => setAvailable(e.target.checked)} className="h-4 w-4" />
-              <span>Disponible</span>
+              <span>Available</span>
             </label>
-            <button type="submit" className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">{book._id ? "Modifier" : "Ajouter"}</button>
+            <button 
+              type="submit" 
+              className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">{book._id ? "Edit": "Add"}
+            </button>
           </form>
         </div>
       </div>

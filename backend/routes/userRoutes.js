@@ -29,7 +29,7 @@ router.put(
 router.delete(
   '/:id', 
   authMiddleware, 
-  roleMiddleware(['super-admin']), // seul le super-admin peut supprimer un compte
+  roleMiddleware(['super-admin']), 
   userController.deleteUser
 );
 

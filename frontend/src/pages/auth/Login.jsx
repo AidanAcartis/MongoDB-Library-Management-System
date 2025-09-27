@@ -22,11 +22,11 @@ function Signup() {
       const data = await res.json();
 
       if (!res.ok) {
-        setError(data.message || "Erreur de connexion");
+        setError(data.message || "Connection error");
         return;
       }
 
-      // Sauvegarder le token et le rôle dans localStorage
+      // Save token and role to localStorage
       localStorage.setItem("token", data.token);
       localStorage.setItem("role", data.user.role);
       localStorage.setItem("user", JSON.stringify({
@@ -35,7 +35,7 @@ function Signup() {
         email: data.user.email
       }));
 
-      // Redirection selon le rôle
+      // Role-based redirection
       if (data.user.role === "admin" || data.user.role === "super-admin") {
         navigate("/admin/home");
       } else {
@@ -47,10 +47,9 @@ function Signup() {
   };
 
   return (
-    // <div className="min-h-screen flex items-center justify-center bg-gray-100">
       <div className="w-full max-w-sm p-6 bg-white justify-center justify-items mt-30 ml-100 rounded shadow">
 
-        <h2 className="text-2xl font-semibold text-black mb-4">Connexion</h2>
+        <h2 className="text-2xl font-semibold text-black mb-4">Connection</h2>
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
             <input
             type="email"
@@ -72,7 +71,7 @@ function Signup() {
             type="submit"
             className="bg-blue-600 text-white rounded px-4 py-2 hover:bg-blue-700 transition-colors"
             >
-            Se connecter
+            Log in
             </button>
         </form>
 

@@ -20,7 +20,7 @@ const reservationSchema = new mongoose.Schema({
     enum: ['pending', 'fulfilled', 'cancelled'],
     default: 'pending'
   },
-  // optionnel : date de disponibilité estimée si le livre est emprunté
+
   expectedAvailableDate: {
     type: Date
   }

@@ -76,7 +76,7 @@ const markAllNotifsAsSeen = async (req, res) => {
   try {
     await Notif.updateMany(
       { confirmation: "unseen" },
-      { $set: { confirmation: "confirmed" } } // ⚡ Utiliser 'confirmed' au lieu de 'seen'
+      { $set: { confirmation: "confirmed" } } 
     );
     res.json({ success: true });
   } catch (err) {
@@ -91,5 +91,5 @@ module.exports = {
   createNotif,
   updateNotif,
   deleteNotif,
-  markAllNotifsAsSeen, // ⚡ exporter
+  markAllNotifsAsSeen, 
 };

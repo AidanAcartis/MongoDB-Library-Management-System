@@ -4,6 +4,7 @@ import { useState } from "react";
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import { deleteNotif, getNotif } from "../../utils/api/notifs";
 import { createLoan } from "../../utils/api/loans";
+import { borrowBook } from "../../utils/api/books";
 
 function NotifList({ notifs = [], onAccept, onRefuse }) {
   const [currentPage, setCurrentPage] = useState(1);
@@ -15,17 +16,16 @@ function NotifList({ notifs = [], onAccept, onRefuse }) {
       await deleteNotif(id);
       if (onRefuse) onRefuse();
     } catch (err) {
-      console.error("Erreur lors de la suppression de la notif :", err);
-      alert("Impossible de supprimer la notification : " + err.message);
+      console.error("Error deleting notification :", err);
+      alert("Unable to delete notification : " + err.message);
     }
   };
 
   const handleSubmit = async (id) => {
     try {
-      // Charger les détails de la notif
       const notif = await getNotif(id);
 
-      // Préparer les données pour le prêt
+      // Prepare data for loan
       const payload = {
         bookId: notif.bookId,
         userId: notif.userId,
@@ -36,10 +36,12 @@ function NotifList({ notifs = [], onAccept, onRefuse }) {
         status: "borrowed",
       };
 
-      console.log("Payload envoyé :", payload);
+      console.log("Payload sent :", payload);
 
-      // Créer le prêt
+      // Create the loan
       await createLoan(payload);
+
+      await borrowBook(notif.bookId);
 
       alert("Emprunt ajouté !");
       //if (onAccept) onAccept();
@@ -53,7 +55,6 @@ function NotifList({ notifs = [], onAccept, onRefuse }) {
     }
   };
 
-  // Sécurité : forcer un tableau
   const safeNotifs = Array.isArray(notifs) ? notifs : [];
   const totalPages = Math.max(1, Math.ceil(safeNotifs.length / itemsPerPage));
   const paginatedNotifs = safeNotifs.slice(
@@ -64,7 +65,7 @@ function NotifList({ notifs = [], onAccept, onRefuse }) {
   if (safeNotifs.length === 0) {
     return (
       <div className="text-center text-gray-500 mt-10">
-        Aucune notification disponible
+        No notifications available
       </div>
     );
   }
@@ -115,19 +116,19 @@ function NotifList({ notifs = [], onAccept, onRefuse }) {
                         className="text-blue-500 hover:text-blue-600"
                         to={`/admin/notifDetail/${notif._id}`}
                       >
-                        Détail
+                        Detail
                       </Link>
                       <button
                         onClick={() => handleSubmit(notif._id)}
                         className="px-3 py-1 bg-green-500 text-white rounded hover:bg-green-600"
                       >
-                        Accepter
+                        Accept
                       </button>
                       <button
                         onClick={() => handleDelete(notif._id)}
                         className="px-3 py-1 bg-red-500 text-white rounded hover:bg-red-600"
                       >
-                        Refuser
+                        Refuse
                       </button>
                     </td>
                   </tr>

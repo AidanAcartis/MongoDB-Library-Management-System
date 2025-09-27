@@ -7,7 +7,7 @@ export default function StatsCard({ title, value, children }) {
       {value !== undefined ? (
         <p className="text-2xl font-bold text-blue-600">{value}</p>
       ) : (
-        // On enveloppe le contenu pour qu'il ne soit jamais tronqué
+        // We wrap the content so that it is never truncated
         <div className="w-full overflow-visible">{children}</div>
       )}
     </div>

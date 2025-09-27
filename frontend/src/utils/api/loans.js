@@ -7,18 +7,18 @@ export const fetchLoans = async () => {
 
 export const getLoan = async (id) => {
   const res = await fetch(`${API_URL}/${id}`);
-  if (!res.ok) throw new Error("Erreur lors de la récupération du Loan");
+  if (!res.ok) throw new Error("Error retrieving the loan");
   return res.json();
 };
 
 export const createLoan = async (payload) => {
   const res = await fetch(API_URL, {
     method: "POST",
-    headers: { "Content-Type": "application/json" }, // ⚡ important
-    body: JSON.stringify(payload), // ⚡ important
+    headers: { "Content-Type": "application/json" }, 
+    body: JSON.stringify(payload), 
   });
 
-  if (!res.ok) throw new Error("Erreur lors de la création du loan");
+  if (!res.ok) throw new Error("Error creating loan");
 
   return res.json();
 };
@@ -27,9 +27,9 @@ export const createLoan = async (payload) => {
 export const updateLoan = async (id, formData) => {
     const res = await fetch(`${API_URL}/${id}`, {
     method: "PUT",
-    body: formData, // FormData permet d'envoyer fichiers + champs
+    body: formData,
   });
-  if (!res.ok) throw new Error("Erreur lors de la mise à jour du loan");
+  if (!res.ok) throw new Error("Error updating loan");
   return res.json();
 };
 

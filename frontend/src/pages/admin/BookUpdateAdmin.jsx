@@ -29,7 +29,7 @@ function BookUpdateAdmin() {
           available: book.available ?? true,
           stock: book.stock ?? 0,
           coverImage: book.coverImage || "",
-          // ✅ convertir en format YYYY-MM-DD si c’est une vraie date
+          // Convert into YYYY-MM-DD if it'sn't a real date
           publishedDate: book.publishedDate
             ? new Date(book.publishedDate).toISOString().split("T")[0]
             : "",
@@ -65,7 +65,7 @@ function BookUpdateAdmin() {
 
   try {
     await updateBook(id, data);
-    navigate("/"); // retour à la liste après update
+    navigate("/"); 
   } catch (err) {
     console.error("Erreur lors de la mise à jour:", err);
   }
@@ -82,7 +82,7 @@ function BookUpdateAdmin() {
   };
 
   return (
-    <section className="min-h-screen flex items-center justify-center bg-blueGray-50">
+    <section className="min-h-screen mt-40 flex items-center justify-center bg-blueGray-50">
       <div className="w-full max-w-3xl p-6 ml-50">
         <div className="bg-white shadow-lg rounded-lg p-8">
           <form
@@ -135,7 +135,6 @@ function BookUpdateAdmin() {
               required
             />
 
-            {/* ✅ champ date corrigé */}
             <input
               type="date"
               name="publishedDate"

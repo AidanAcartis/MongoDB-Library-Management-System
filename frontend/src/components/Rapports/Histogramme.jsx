@@ -21,7 +21,8 @@ export default function Histogramme({ borrowCount }) {
   const avgLoans = borrowCount.length ? (totalLoans / borrowCount.length).toFixed(2) : 0;
 
   return (
-    <StatsCard title="📊 Book Loans Histogram">
+    <StatsCard title="Book Loans Histogram">
+      <h2 className="text-2xl font-semi-bold text-center mb-20 mt-2 text-black">Book Loans Histogram</h2>
       <p className="text-sm text-gray-600 mb-6">
         This chart shows the number of times each book has been borrowed.
       </p>
@@ -52,7 +53,7 @@ export default function Histogramme({ borrowCount }) {
           <Bar dataKey="count" fill="#0088FE" name="Number of Loans" />
         </BarChart>
       </ResponsiveContainer>
-      {/* 🔹 Statistiques calculées */}
+      {/* Calculated stats */}
       <div className="mb-4 text-sm text-gray-700 space-y-1 mt-20">
         <p>Total loans: <strong>{totalLoans}</strong></p>
         <p>Most borrowed book: <strong>{maxLoanBook.title || "—"}</strong> ({maxLoanBook.count} loans)</p>

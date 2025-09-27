@@ -7,18 +7,18 @@ export const fetchNotifs = async () => {
 
 export const getNotif = async (id) => {
   const res = await fetch(`${API_URL}/${id}`);
-  if (!res.ok) throw new Error("Erreur lors de la récupération du Notif");
+  if (!res.ok) throw new Error("Error retrieving the Notif");
   return res.json();
 };
 
 export const createNotif = async (payload) => {
   const res = await fetch(API_URL, {
     method: "POST",
-    headers: { "Content-Type": "application/json" }, // ⚡ important
-    body: JSON.stringify(payload), // ⚡ important
+    headers: { "Content-Type": "application/json" }, 
+    body: JSON.stringify(payload), 
   });
 
-  if (!res.ok) throw new Error("Erreur lors de la création du notif");
+  if (!res.ok) throw new Error("Error creating notification");
 
   return res.json();
 };
@@ -27,22 +27,21 @@ export const createNotif = async (payload) => {
 export const updateNotif = async (id, formData) => {
     const res = await fetch(`${API_URL}/${id}`, {
     method: "PUT",
-    body: formData, // FormData permet d'envoyer fichiers + champs
+    body: formData, 
   });
-  if (!res.ok) throw new Error("Erreur lors de la mise à jour du notif");
+  if (!res.ok) throw new Error("Error updating notification");
   return res.json();
 };
 
 //For returned Notif
 export const deleteNotif = async (id) => {
   const res = await fetch(`${API_URL}/${id}`, { method: "DELETE" });
-  if (!res.ok) throw new Error("Erreur lors de la suppression");
+  if (!res.ok) throw new Error("Error while deleting");
 
-  // Tente de parser en JSON seulement si c’est présent
   try {
     return await res.json();
   } catch {
-    return true; // backend a juste renvoyé 204 No Content
+    return true; 
   }
 };
 
@@ -52,6 +51,6 @@ export const markNotifsAsSeen = async () => {
     method: "PUT",
     headers: { "Content-Type": "application/json" },
   });
-  if (!res.ok) throw new Error("Erreur lors de la mise à jour des notifications");
+  if (!res.ok) throw new Error("Error updating notifications");
   return res.json();
 };

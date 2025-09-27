@@ -2,22 +2,26 @@
 import { createBrowserRouter } from "react-router-dom";
 import App from "../App";
 
-// Pages publiques (authentification)
+// Public pages (authentification)
 import Login from "../pages/auth/Login";
 import Signup from "../pages/auth/Signup";
-
-// Pages admin
 import BookDetail from "../components/BookDetail";
-import BookForm from "../components/BookForm";
-import BookUpdateAdmin from "../pages/admin/BookUpdateAdmin";
-import HomePage from "../pages/users/HomePage";
-import LoanPage from "../pages/users/LoanPage";
+
+// Admin pages
 import NotifsPage from "../pages/admin/NotifPage";
 import NotifDetails from "../pages/admin/NotifDetails";
 import HomeAdmin from "../pages/admin/HomeAdmin";
 import Dashboard from "../pages/admin/Dashboard";
-import Graph from "../components/Rapports/GraphLoan";
 import GraphLoan from "../components/Rapports/GraphLoan";
+import BookDetailA from "../pages/admin/BookDetailA";
+import PageBookForm from "../pages/admin/PageBookForm";
+import PageBookUpdate from "../pages/admin/PageBookUpdate";
+
+// User pages
+import HomePage from "../pages/users/HomePage";
+import LoanPage from "../pages/users/LoanPage";
+
+
 
 const router = createBrowserRouter([
   {
@@ -43,12 +47,12 @@ const router = createBrowserRouter([
         path: "admin",
         children: [
           {
-            path: "home", // tableau de bord admin
+            path: "home", // Admin dashboard
             element: <HomeAdmin />,
           },
           {
             path: "reports",
-            element: <Dashboard />,   // ⚡ nouveau
+            element: <Dashboard />,   // Reports & Stats
             children: [
               // { path: "books", element: <Graph /> },
               { path: "loans", element: <GraphLoan /> },
@@ -59,16 +63,16 @@ const router = createBrowserRouter([
           },
           
           {
-            path: "books/:id", // détails livre
-            element: <BookDetail />,
+            path: "books/:id", // book details
+            element: <BookDetailA />,
           },
           {
-            path: "books/add", // ajout livre
-            element: <BookForm />,
+            path: "books/add", // add book
+            element: <PageBookForm />,
           },
           {
-            path: "books/update/:id", // mise à jour livre
-            element: <BookUpdateAdmin />,
+            path: "books/update/:id", // book update
+            element: <PageBookUpdate />,
           },
           {
             path: "notifs",
@@ -90,11 +94,11 @@ const router = createBrowserRouter([
             element: <HomePage />,
           },
           {
-            path: "books/:id", // détails livre
+            path: "books/:id", // book details
             element: <BookDetail />,
           },
           {
-            path: "notifLoan/new/:bookId", // emprunt livre
+            path: "notifLoan/new/:bookId", // book borrowing
             element: <LoanPage />,
           },
         ],

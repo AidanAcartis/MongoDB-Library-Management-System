@@ -26,15 +26,15 @@ function Signup() {
       const data = await res.json();
 
       if (!res.ok) {
-        setError(data.message || "Erreur lors de l'inscription");
+        setError(data.message || "Error during registration");
         return;
       }
 
-      setSuccess("Inscription réussie ! Vous pouvez maintenant vous connecter.");
-      // Redirection vers login après 2s
+      setSuccess("Registration successful! You can now log in.");
+      // Redirection to login after 2s
       setTimeout(() => navigate("/login"), 2000);
     } catch (err) {
-      setError("Erreur serveur : " + err.message);
+      setError("Server error : " + err.message);
     }
   };
 

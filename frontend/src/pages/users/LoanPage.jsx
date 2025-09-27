@@ -1,10 +1,11 @@
 import { useParams, useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
-import { getBook } from "../../utils/api/books"; // ⚡ API pour récupérer un livre par ID
+import { getBook } from "../../utils/api/books"; 
 import { createNotif } from "../../utils/api/notifs";
+import { getImgUrl } from "../../utils/getImgUrl";
 
 function LoanPage() {
-  const { bookId } = useParams(); // on récupère l'ID du livre dans l'URL
+  const { bookId } = useParams(); 
   const navigate = useNavigate();
   const [loading, setLoading] = useState(true);
 
@@ -15,17 +16,16 @@ function LoanPage() {
     userEmail: "",
     bookTitle: "",
     bookCover: "",
-    dateBorrowed: new Date().toISOString().split("T")[0], // aujourd'hui
+    dateBorrowed: new Date().toISOString().split("T")[0], // today
     dateReturned: "",
     confirmation: "unseen",
   });
 
-  // Charger les infos user + livre
   useEffect(() => {
     const storedUser = JSON.parse(localStorage.getItem("user"));
 
     if (!storedUser) {
-      alert("Veuillez vous connecter pour emprunter un livre.");
+      alert("Please log in to borrow a book.");
       navigate("/login");
       return;
     }
@@ -66,28 +66,28 @@ function LoanPage() {
       };
 
       await createNotif(payload);
-      console.log("Payload envoyé :", payload);
+      console.log("Payload sent :", payload);
 
-      alert("Demande d’emprunt envoyée !");
-      navigate("/users/home"); // retour à la liste des livres ou home
+      alert("Loan request sent!");
+      navigate("/users/home"); // return to the list of books or home
     } catch (err) {
-      console.error("Erreur lors de la création du prêt :", err);
-      alert("Impossible de créer le prêt."+ err.message);
+      console.error("Error creating loan:", err);
+      alert("Unable to create loan."+ err.message);
       console.log(formData.bookId, formData.userId, formData.dateBorrowed, formData.dateReturned);
 
     }
   };
 
-  if (loading) return <p>Chargement...</p>;
+  if (loading) return <p>Loading...</p>;
 
   return (
         <div className="w-full max-w-4xl mt-10 p-6 bg-white rounded shadow ml-70">
-        <h2 className="text-2xl font-semibold text-black mb-6 text-center">Nouvel Emprunt</h2>
+        <h2 className="text-2xl font-semibold text-black mb-6 text-center">New Loan</h2>
 
         <div className="mb-6 text-center">
             {formData.bookCover && (
             <img
-                  src={`http://localhost:5000${formData.bookCover}`}
+                  src={getImgUrl(formData.bookCover)}
                   alt={formData.bookTitle}
                   className="mx-auto mb-8 rounded max-h-96"
                 />
@@ -97,7 +97,7 @@ function LoanPage() {
 
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
             <div className="flex flex-col">
-                <label className="text-black font-medium mb-1">Nom de l’utilisateur :</label>
+                <label className="text-black font-medium mb-1">Username :</label>
                 <input
                     type="text"
                     value={formData.userName}
@@ -117,7 +117,7 @@ function LoanPage() {
                 </div>
 
                 <div className="flex flex-col">
-                <label className="text-black font-medium mb-1">Date d’emprunt :</label>
+                <label className="text-black font-medium mb-1">Borrowing date :</label>
                 <input
                     type="date"
                     value={formData.dateBorrowed}
@@ -127,7 +127,7 @@ function LoanPage() {
                 </div>
 
                 <div className="flex flex-col">
-                <label className="text-black font-medium mb-1">Date de retour prévue :</label>
+                <label className="text-black font-medium mb-1">Expected return date :</label>
                 <input
                     type="date"
                     name="dateReturned"
@@ -140,9 +140,9 @@ function LoanPage() {
 
                 <button
                 type="submit"
-                className="mt-4 bg-blue-600 text-white font-medium rounded px-4 py-2 hover:bg-blue-700 transition-colors"
+                className="mt-4 bg-blue-300 text-white font-medium rounded px-4 py-2 hover:bg-blue-700 transition-colors"
                 >
-                Valider l’emprunt
+                Validate
                 </button>
             </form>
         </div>

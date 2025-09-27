@@ -15,24 +15,24 @@ export default function Analyse() {
 
   const now = new Date();
 
-  // 🔹 Total
+  // Total
   const total = loans.length;
 
-  // 🔹 Dans X jours
+  // In X day
   const inDays = (x) =>
     loans.filter((l) => {
       const diff = (now - new Date(l.dateBorrowed)) / (1000 * 3600 * 24);
       return diff <= x;
     }).length;
 
-  // 🔹 Dans Y mois
+  // In Y months
   const inMonths = (y) =>
     loans.filter((l) => {
       const diff = (now - new Date(l.dateBorrowed)) / (1000 * 3600 * 24 * 30);
       return diff <= y;
     }).length;
 
-  // 🔹 Dans Z années
+  // In Z year
   const inYears = (z) =>
     loans.filter((l) => {
       const diff = (now - new Date(l.dateBorrowed)) / (1000 * 3600 * 24 * 365);
@@ -41,10 +41,10 @@ export default function Analyse() {
 
   return (
     <div className="p-6 grid grid-cols-1 md:grid-cols-3 gap-6">
-      <StatsCard title="📖 Total emprunts" value={total} />
-      <StatsCard title="⏳ Emprunts (30j)" value={inDays(30)} />
-      <StatsCard title="📅 Emprunts (6 mois)" value={inMonths(6)} />
-      <StatsCard title="📆 Emprunts (1 an)" value={inYears(1)} />
+      <StatsCard title=" Total loans" value={total} />
+      <StatsCard title=" Loans (30j)" value={inDays(30)} />
+      <StatsCard title=" Loans (6 mois)" value={inMonths(6)} />
+      <StatsCard title=" Loans (1 an)" value={inYears(1)} />
     </div>
   );
 }

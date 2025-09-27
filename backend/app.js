@@ -15,8 +15,8 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// SERVIR LES IMAGES UPLOADÉES
-// Quand le front demande http://localhost:5000/uploads/nom.png
+// SERVE UPLOADED IMAGES
+// When the frontend requests http://localhost:5000/uploads/nom.png
 app.use('/uploads', express.static(path.join(__dirname, 'public/uploads')));
 
 // Routes API

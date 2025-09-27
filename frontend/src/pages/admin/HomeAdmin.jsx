@@ -16,7 +16,7 @@ export default function HomeAdmin() {
   }, []);
 
   return (
-    <div className="flex flex-col items-center w-full">
+     <div className="flex flex-col items-center w-full mt-30">
       <HeaderAdmin
         onLogin={() => console.log("Login clicked")}
         onLogout={() => console.log("Logout clicked")}
@@ -24,14 +24,14 @@ export default function HomeAdmin() {
         onHelp={() => console.log("Help clicked")}
       />
 
-      {/* Contenu principal */}
-      <div className="p-4 flex flex-col items-center w-full">
+      {/* Main Content */}
+       <div className="p-4 flex flex-col items-center w-full">
         <h2 className="text-2xl font-bold mb-6 text-center text-black">
           Library Management
         </h2>
 
-        {/* BookList remonté plus haut */}
-        <div className="w-full max-w-6xl -mt-20">
+        {/* Book List */}
+        <div className="w-full max-w-6xl mt-0">
             <BookManage books={books} onDeleted={loadBooks} />
         </div>
       </div>

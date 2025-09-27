@@ -23,7 +23,8 @@ export default function Category({ categoryChart = [] }) {
   const total = categoryChart.reduce((sum, c) => sum + c.value, 0);
 
   return (
-    <StatsCard title="📊 Book Loans by Category">
+    <StatsCard title="Book Loans by Category">
+        <h2 className="text-2xl font-semi-bold text-center mb-20 mt-2 text-black">Book Loans by Category</h2>
       <p className="text-sm text-gray-600 mb-6">
         This chart shows the distribution of book loans across different categories.
       </p>

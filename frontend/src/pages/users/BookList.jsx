@@ -131,12 +131,21 @@ function BookList({ books }) {
                               <Link className="text-blue-500 hover:text-blue-600" to={`/users/books/${book._id}`}>
                                 Details
                               </Link>
-                              <Link className="text-blue-500 hover:text-blue-600" to={`/users/notifLoan/new/${book._id}`}>
-                                Loan
-                              </Link>
-                              <Link className="text-blue-500 hover:text-blue-600" to={`/users/books/${book._id}`}>
-                                Reserve
-                              </Link>
+                              {book.available ? (
+                                <Link
+                                  className="text-green-500 hover:text-green-600"
+                                  to={`/users/notifLoan/new/${book._id}`}
+                                >
+                                  Loan
+                                </Link>
+                              ) : (
+                                <Link
+                                  className="text-yellow-500 hover:text-yellow-600"
+                                  to={`/users/books/${book._id}`}
+                                >
+                                  Reserve
+                                </Link>
+                              )}
                             </td>
                           </tr>
                         ))}

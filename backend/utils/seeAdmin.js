@@ -16,7 +16,7 @@ async function createSuperAdmin() {
   });
 
   await superAdmin.save();
-  console.log("✅ Super-admin créé avec succès");
+  console.log("Super admin successfully created");
   mongoose.disconnect();
 }
 

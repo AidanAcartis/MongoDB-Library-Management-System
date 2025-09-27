@@ -17,7 +17,7 @@ export default function HomePage() {
   }, []);
 
   return (
-     <div className="flex flex-col items-center w-full">
+     <div className="flex flex-col items-center w-full mt-30">
       <Header
               onLogin={() => console.log("Login clicked")}
               onLogout={() => console.log("Logout clicked")}
@@ -25,12 +25,11 @@ export default function HomePage() {
               onHelp={() => console.log("Help clicked")}
             />
       
-        {/* Contenu principal */}
+        {/* Main content */}
         <div className="p-4 flex flex-col items-center w-full">
-          {/* Titre centré */}
           <h2 className="text-2xl font-bold mb-6 text-center text-black">All books</h2>
 
-          {/* BookList remonté plus haut */}
+          {/* Book list */}
           <div className="w-full max-w-6xl -mt-20">
               <BookList books={books} onDeleted={loadBooks} />
           </div>

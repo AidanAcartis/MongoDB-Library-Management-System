@@ -97,10 +97,10 @@ const borrowBook = async (req, res) => {
       return res.status(400).json({ message: "No stock available" });
     }
 
-    // Réduction du stock
+    // Reduce stock
     book.stock -= 1;
 
-    // Si stock tombe à 0 → available = false
+    // If stock return to 0, availability turn to false
     if (book.stock === 0) {
       book.available = false;
     }

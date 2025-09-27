@@ -41,17 +41,17 @@ function NotifList({ notifs = [], onAccept, onRefuse }) {
       // Create the loan
       await createLoan(payload);
 
-      await borrowBook(notif.bookId);
+      await borrowBook(notif.bookId._id);
 
-      alert("Emprunt ajouté !");
+      alert("Loan added !");
       //if (onAccept) onAccept();
 
       await deleteNotif(id);
       //if (onRefuse) onRefuse();
      // navigate("/admin/home"); // redirection
     } catch (err) {
-      console.error("Erreur lors de la création du prêt :", err);
-      alert("Impossible de créer le prêt : " + err.message);
+      console.error("Error on creating :", err);
+      alert("Impossible to create the loan : " + err.message);
     }
   };
 

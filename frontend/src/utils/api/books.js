@@ -32,7 +32,7 @@ export const deleteBook = async (id) => {
 
 export const updateBookStatus = async (id, available) => {
   const res = await fetch(`${API_URL}/${id}`, {
-    method: "PATCH", // on utilise PATCH car on modifie un champ
+    method: "PATCH", // use PATCH to midify one field
     headers: {
       "Content-Type": "application/json",
     },

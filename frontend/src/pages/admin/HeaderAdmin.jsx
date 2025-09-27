@@ -1,6 +1,6 @@
 // src/components/HeaderAdmin.jsx
 import { useEffect, useState } from "react";
-import { Menu, LogIn, LogOut, Bell, HelpCircle } from "lucide-react";
+import { Menu, LogIn, LogOut, Bell, HelpCircle, Repeat } from "lucide-react";
 import { NavLink, useNavigate } from "react-router-dom";
 import { fetchNotifs, markNotifsAsSeen } from "../../utils/api/notifs";
 import { LayoutDashboard, BarChart3 } from "lucide-react";
@@ -70,6 +70,18 @@ const handleLoginClick = async () => {
         >
           <BarChart3 className="w-5 h-5" />
           <span>Reports & Stats</span>
+        </NavLink>
+
+        {/* Loans */}
+        <NavLink
+          to="/admin/loans"
+          className={({ isActive }) =>
+            `flex items-center gap-3 px-3 py-2 rounded-lg transition-colors duration-200 
+            ${isActive ? "bg-blue-100 text-blue-600 font-semibold" : "text-gray-700 hover:bg-gray-100"}`
+          }
+        >
+          <Repeat className="h-5 w-5" /> 
+          <span>Loans</span>
         </NavLink>
       </nav>
     </div>

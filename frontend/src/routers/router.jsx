@@ -8,18 +8,22 @@ import Signup from "../pages/auth/Signup";
 import BookDetail from "../components/BookDetail";
 
 // Admin pages
-import NotifsPage from "../pages/admin/NotifPage";
-import NotifDetails from "../pages/admin/NotifDetails";
-import HomeAdmin from "../pages/admin/HomeAdmin";
-import Dashboard from "../pages/admin/Dashboard";
+import NotifsPage from "../pages/admin/Notifs/NotifPage";
+import NotifDetails from "../pages/admin/Notifs/NotifDetails";
+import HomeAdmin from "../pages/admin/Pages/HomeAdmin";
+import Dashboard from "../pages/admin/Pages/Dashboard";
 import GraphLoan from "../components/Rapports/GraphLoan";
-import BookDetailA from "../pages/admin/BookDetailA";
-import PageBookForm from "../pages/admin/PageBookForm";
-import PageBookUpdate from "../pages/admin/PageBookUpdate";
+import BookDetailA from "../pages/admin/Pages/BookDetailA";
+import PageBookForm from "../pages/admin/Pages/PageBookForm";
+import PageBookUpdate from "../pages/admin/Pages/PageBookUpdate";
 
 // User pages
 import HomePage from "../pages/users/HomePage";
 import LoanPage from "../pages/users/LoanPage";
+import Loans from "../pages/admin/Loans";
+import BooksStats from "../components/Rapports/BooksStats";
+import UsersStats from "../components/Rapports/UsersStats";
+import LoansStats from "../components/Rapports/LoansStats";
 
 
 
@@ -54,14 +58,17 @@ const router = createBrowserRouter([
             path: "reports",
             element: <Dashboard />,   // Reports & Stats
             children: [
-              // { path: "books", element: <Graph /> },
+              { path: "books", element: <BooksStats /> },
               { path: "loans", element: <GraphLoan /> },
-              // { path: "users", element: <UsersReport /> },
-              // { path: "trends", element: <TrendsReport /> },
+              { path: "users", element: <UsersStats /> },
+              { path: "trends", element: <LoansStats /> },
               // { path: "alerts", element: <AlertsReport /> },
             ],
           },
-          
+          {
+            path: "loans",
+            element: <Loans />,
+          },
           {
             path: "books/:id", // book details
             element: <BookDetailA />,

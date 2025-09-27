@@ -6,6 +6,7 @@ const authRoutes = require('./routes/authRoutes');
 const userRoutes = require('./routes/userRoutes');
 const loanRoutes = require('./routes/loanRoutes');
 const notifRoutes = require('./routes/notifRoutes');
+const notificationRoutes = require('./routes/notificationRoutes');
 require('dotenv').config();
 const path = require('path');
 
@@ -25,5 +26,6 @@ app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes); 
 app.use('/api/loans', loanRoutes);
 app.use('/api/notifs', notifRoutes);
+app.use('/api/notifications', notificationRoutes);
 
 module.exports = app;

@@ -17,7 +17,7 @@ function LoanPage() {
     bookTitle: "",
     bookCover: "",
     dateBorrowed: new Date().toISOString().split("T")[0], // today
-    dateReturned: "",
+    dateDue: "",
     confirmation: "unseen",
   });
 
@@ -61,7 +61,7 @@ function LoanPage() {
         bookId: formData.bookId,
         userId: formData.userId,
         dateBorrowed: formData.dateBorrowed,
-        dateReturned: formData.dateReturned || null,
+        dateDue: formData.dateDue || null,
         confirmation: formData.confirmation,
       };
 
@@ -73,7 +73,7 @@ function LoanPage() {
     } catch (err) {
       console.error("Error creating loan:", err);
       alert("Unable to create loan."+ err.message);
-      console.log(formData.bookId, formData.userId, formData.dateBorrowed, formData.dateReturned);
+      console.log(formData.bookId, formData.userId, formData.dateBorrowed, formData.dateDue);
 
     }
   };
@@ -130,8 +130,8 @@ function LoanPage() {
                 <label className="text-black font-medium mb-1">Expected return date :</label>
                 <input
                     type="date"
-                    name="dateReturned"
-                    value={formData.dateReturned}
+                    name="dateDue"
+                    value={formData.dateDue}
                     onChange={handleChange}
                     required
                     className="border border-gray-300 rounded px-3 py-2 text-black"

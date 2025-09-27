@@ -71,4 +71,25 @@ const deleteLoan = async (req, res) => {
   }
 };
 
-module.exports = { getLoans, getLoan, createLoan, updateLoan, deleteLoan };
+// PATCH return loan
+const returnLoan = async (req, res) => {
+  try {
+    const loan = await Loan.findById(req.params.id);
+    if (!loan) return res.status(404).json({ message: 'Loan not found' });
+
+    // update status and return date
+    loan.status = "returned";
+    loan.dateReturned = new Date();
+    await loan.save();
+
+    const populatedLoan = await Loan.findById(loan._id)
+      .populate("bookId", "title author coverImage category")
+      .populate("userId", "name email firstname");
+
+    res.json(populatedLoan);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+};
+
+module.exports = { getLoans, getLoan, createLoan, updateLoan, deleteLoan, returnLoan };

@@ -40,3 +40,17 @@ export const deleteLoan = async (id) => {
     });
     return res.json();
 };
+
+// Mark loan as returned
+export const returnLoan = async (id) => {
+  const res = await fetch(`${API_URL}/${id}/return`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      dateReturned: new Date().toISOString()
+    })
+  });
+
+  if (!res.ok) throw new Error("Error returning loan");
+  return res.json();
+};

@@ -1,35 +1,38 @@
-const express = require('express');
+const express = require("express");
 const router = express.Router();
-const userController = require('../controllers/userController');
-const authMiddleware = require('../middlewares/authMiddleware');
-const roleMiddleware = require('../middlewares/roleMiddleware');
+const userController = require("../controllers/userController");
+const authMiddleware = require("../middlewares/authMiddleware");
+const roleMiddleware = require("../middlewares/roleMiddleware");
 
-// Routes protégées
+// Get all users (admin only)
 router.get(
-  '/', 
-  authMiddleware, 
-  roleMiddleware(['admin', 'super-admin']), 
+  "/",
+  authMiddleware,
+  roleMiddleware(["admin", "super-admin"]),
   userController.getUsers
 );
 
+// Get a user by ID
 router.get(
-  '/:id', 
-  authMiddleware, 
-  roleMiddleware(['admin', 'super-admin', 'user']), // un user peut voir son propre profil
+  "/:id",
+  authMiddleware,
+  roleMiddleware(["admin", "super-admin", "user"]),
   userController.getUser
 );
 
+// Update a user
 router.put(
-  '/:id', 
-  authMiddleware, 
-  roleMiddleware(['admin', 'super-admin', 'user']), 
+  "/:id",
+  authMiddleware,
+  roleMiddleware(["admin", "super-admin", "user"]),
   userController.updateUser
 );
 
+// Delete an user
 router.delete(
-  '/:id', 
-  authMiddleware, 
-  roleMiddleware(['super-admin']), 
+  "/:id",
+  authMiddleware,
+  roleMiddleware(["super-admin"]),
   userController.deleteUser
 );
 

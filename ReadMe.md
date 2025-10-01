@@ -1,7 +1,10 @@
 # 📚 MongoDB Library Management Application
 
 This is a small application designed for experimentation with **MongoDB** in the context of a library management system.  
-It was originally created as a coursework project. The MongoDB database runs on a **replica set** named `rs0`.
+It was originally created as a coursework project. 
+REALLY NOT RESPONSIVE
+
+The MongoDB database runs on a **replica set** named `rs0`.
 
 ---
 

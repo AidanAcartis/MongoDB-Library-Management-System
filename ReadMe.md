@@ -1,176 +1,272 @@
-# 📚 Library Management System
+# 📚 MongoDB Library Management Application
 
-A full-featured library management project using **React (frontend)**, **Node.js + Express (backend)**, and **MongoDB with replica set** for storing books, users, and loans.
-
----
-
-## 🚀 Main Features
-
-* Add, view, edit, and delete books.
-* Upload and display book covers (`coverImage`).
-* Filter and search books by category, availability, title, or author.
-* Paginate book lists.
-* Manage users (active/inactive) and view statistics.
-* Manage loans and overdue returns with statistics.
-* Interactive dashboards with modern charts:
-
-  * LineChart, BarChart, PieChart.
-  * Labels, legends, percentages.
-  * Filter data by **day / week / month / year**.
-* Data stored in **MongoDB with replication** (write on primary, read from secondaries).
+This is a small application designed for experimentation with **MongoDB** in the context of a library management system.  
+It was originally created as a coursework project. The MongoDB database runs on a **replica set** named `rs0`.
 
 ---
 
-## 🏗️ Architecture
+## 🏗 Replica Set Setup
 
-```
-📂 project-root
- ├── 📂 backend
- │   ├── server.js                 # Backend entry point
- │   ├── app.js                    # Express configuration (middlewares, routes, CORS, static files)
- │   ├── 📂 config
- │   │    └── db.js                # MongoDB connection (replica set)
- │   ├── 📂 models
- │   │    ├── Book.js              # Mongoose schema for books
- │   │    ├── User.js              # Mongoose schema for users
- │   │    └── Loan.js              # Mongoose schema for loans
- │   ├── 📂 controllers
- │   │    ├── bookController.js    # Book CRUD logic
- │   │    ├── userController.js    # User CRUD logic
- │   │    └── loanController.js    # Loan CRUD logic
- │   ├── 📂 routes
- │   │    ├── bookRoutes.js        # REST endpoints + Multer (image upload)
- │   │    ├── userRoutes.js        # User endpoints
- │   │    └── loanRoutes.js        # Loan endpoints
- │   └── 📂 public/uploads          # Uploaded images
- │
- ├── 📂 frontend
- │   ├── 📂 src
- │   │    ├── components
- │   │    │    ├── SearchBar.jsx
- │   │    │    └── Stats/           # Components for statistics charts
- │   │    │        ├── BooksStats.jsx
- │   │    │        ├── UsersStats.jsx
- │   │    │        └── LoansStats.jsx
- │   │    ├── pages
- │   │    │    ├── BookList.jsx
- │   │    │    ├── BookUpdate.jsx
- │   │    │    ├── BookAdd.jsx
- │   │    │    └── BookDetails.jsx
- │   │    ├── utils
- │   │    │    ├── api.js            # API functions (fetch, create, update, delete)
- │   │    │    └── getImgUrl.js      # Generates full image URL
- │   │    └── App.jsx                # Frontend routes
- │   └── public
- │        └── index.html
- │
- ├── 📂 mongo
- │   ├── data/db1                     # ReplicaSet data - Primary
- │   ├── data/db2                     # ReplicaSet data - Secondary 1
- │   └── data/db3                     # ReplicaSet data - Secondary 2
- │
- ├── README.md
- └── package.json
-```
+### HOW TO BUILD THIS REPLICA SET STRUCTURE
 
----
+The project uses a simple 2-node replica set for MongoDB. To set it up:
 
-## ⚙️ Installation & Running
+1. Create the data directories for each node:
+```bash
+mkdir -p ../mongo/data/db1 ../mongo/data/db2
+````
 
-### 1. Clone the project
+2. Set the environment variables:
 
 ```bash
-git clone <repo-url>
-cd project-root
+MONGO_URI=mongodb://localhost:27017,localhost:27018/libraryDB?replicaSet=rs0
+PORT=5000
 ```
 
-### 2. Start the **backend**
+3. Remove old lock files and sockets if present:
+
+```bash
+rm -f ../../mongo/data/db1/mongod.lock
+rm -f ../../mongo/data/db2/mongod.lock
+sudo rm /tmp/mongodb-27017.sock
+```
+
+4. Start the replica set nodes:
+
+```bash
+mongod --port 27017 --dbpath ../../mongo/data/db1 --replSet rs0
+mongod --port 27018 --dbpath ../../mongo/data/db2 --replSet rs0
+```
+
+5. To stop the nodes:
+
+```bash
+mongod --port 27017 --dbpath ../../mongo/data/db1 --shutdown
+mongod --port 27018 --dbpath ../../mongo/data/db2 --shutdown
+```
+
+---
+
+## 🚀 Starting the Application
+
+* Navigate to the backend folder and install dependencies:
 
 ```bash
 cd backend
 npm install
-npm start
+node server.js
 ```
 
-👉 Backend runs on **[http://localhost:5000](http://localhost:5000)**
-
-* REST APIs: `/api/books`, `/api/users`, `/api/loans`
-* Images: `/uploads/<filename>`
-
-### 3. Start the **frontend**
+* Navigate to the frontend folder and install dependencies:
 
 ```bash
 cd frontend
 npm install
-npm start
-```
-
-👉 Frontend runs on **[http://localhost:3000](http://localhost:3000)**
-
-* Interactive dashboards for books, users, and loans.
-* Ability to filter statistics **per day / week / month / year**.
-
-### 4. Run MongoDB with replica set
-
-```yaml
-replication:
-  replSetName: "rs0"
-storage:
-  dbPath: /path/to/mongo/data/db1
-net:
-  bindIp: 127.0.0.1
-  port: 27017
-```
-
-```bash
-mongod --port 27017 --dbpath ./mongo/data/db1 --replSet rs0
-mongod --port 27018 --dbpath ./mongo/data/db2 --replSet rs0
-mongod --port 27019 --dbpath ./mongo/data/db3 --replSet rs0
-```
-
-Initialize the replica set:
-
-```bash
-mongosh --port 27017
-rs.initiate({
-  _id: "rs0",
-  members: [
-    { _id: 0, host: "localhost:27017" },
-    { _id: 1, host: "localhost:27018" },
-    { _id: 2, host: "localhost:27019" }
-  ]
-})
-```
-
-Check replica set status:
-
-```bash
-rs.status()
+npm run dev
 ```
 
 ---
 
-## 🔗 API Endpoints
+## 🧑‍💻 Creating and Configuring a Super-Admin
 
-| Method | Endpoint         | Description                |
-| ------ | ---------------- | -------------------------- |
-| GET    | `/api/books`     | Get all books              |
-| GET    | `/api/books/:id` | Get a book by ID           |
-| POST   | `/api/books`     | Create a book (with image) |
-| PUT    | `/api/books/:id` | Update a book (with image) |
-| DELETE | `/api/books/:id` | Delete a book              |
-| GET    | `/api/users`     | Get all users              |
-| GET    | `/api/users/:id` | Get a user by ID           |
-| POST   | `/api/users`     | Create a user              |
-| PUT    | `/api/users/:id` | Update a user              |
-| DELETE | `/api/users/:id` | Delete a user              |
-| GET    | `/api/loans`     | Get all loans              |
-| GET    | `/api/loans/:id` | Get a loan by ID           |
-| POST   | `/api/loans`     | Create a loan              |
-| PUT    | `/api/loans/:id` | Update a loan              |
-| DELETE | `/api/loans/:id` | Delete a loan              |
+### HOW TO ADD AND CONFIGURE THE SUPER-ADMIN IN THE DATABASE
+
+To experiment with admin functionalities, you must first create a super-admin directly in the database:
+
+1. Connect to the MongoDB replica set:
+
+```bash
+mongo --port 27017
+```
+
+2. Initialize the replica set (if not done already):
+
+```javascript
+rs.initiate()
+```
+
+3. Switch to the `libraryDB`:
+
+```javascript
+use libraryDB
+```
+
+4. Insert the super-admin user:
+
+```javascript
+db.users.insertOne({
+  name: "admin-root",
+  firstname: "super-admin",
+  email: "root@library.com",
+  password: "<bcrypt-hashed-password>",
+  role: "super-admin",
+  isActive: true
+});
+```
+
+5. Verify the user exists:
+
+```javascript
+db.users.find();
+```
+
+* Only regular users can sign up through the frontend; the super-admin must be added manually.
 
 ---
+
+## 🔐 Admin Login
+
+* Admin login is possible via the frontend login page.
+* Only super-admins or admin accounts created in the database can log in.
+
+---
+
+## 📂 Database Collections
+
+### WHAT TABLES EXIST
+
+```javascript
+rs0 [direct: primary] libraryDB> show collections;
+```
+
+* `books` – contains the list of books
+* `loans` – contains borrowed books
+* `notifications` – user notifications
+* `notifs` – admin notifications
+* `users` – information about users
+
+---
+
+## 👥 User Functionalities
+
+* Sign up
+* Log in
+* Borrow a book
+* View list of books
+* View book details
+* Reserve a book
+
+---
+
+## 🛠 Admin Functionalities
+
+* Log in
+* Add a new book
+* View books
+* Delete a book
+* Update a book
+* View book details
+* Approve or reject a user's loan request
+* Confirm that a user returned a book
+* Notify a user to return a borrowed book
+* View statistics on books, loans, and users
+
+---
+
+## 🏗 Project Structure
+
+### Root Structure
+
+```
+book-store/
+├─ backend/
+├─ frontend/
+├─ file.txt
+└─ README.md
+```
+
+### Backend
+
+```
+backend/
+├─ app.js
+├─ server.js
+├─ hash.js
+├─ package.json
+├─ package-lock.json
+├─ start_mongo_replicat.sh
+├─ stop_mongo_replicat.sh
+├─ config/
+├─ controllers/
+│  ├─ authController.js
+│  ├─ bookController.js
+│  ├─ loanController.js
+│  ├─ notifController.js
+│  ├─ notificationController.js
+│  └─ userController.js
+├─ middlewares/
+├─ models/
+├─ routes/
+│  ├─ authRoutes.js
+│  ├─ bookRoutes.js
+│  ├─ loanRoutes.js
+│  ├─ notificationRoutes.js
+│  ├─ notifRoutes.js
+│  └─ userRoutes.js
+├─ utils/
+└─ public/
+```
+
+### Frontend
+
+```
+frontend/
+├─ index.html
+├─ package.json
+├─ package-lock.json
+├─ vite.config.js
+├─ eslint.config.js
+├─ node_modules/
+├─ public/
+└─ src/
+   ├─ App.jsx
+   ├─ App.css
+   ├─ index.css
+   ├─ main.jsx
+   ├─ assets/
+   ├─ components/
+   │  ├─ BookDetail.jsx
+   │  ├─ BookForm.jsx
+   │  ├─ Header.jsx
+   │  ├─ Rapports/
+   │  │  ├─ Analyse.jsx
+   │  │  ├─ BooksStats.jsx
+   │  │  ├─ Category.jsx
+   │  │  ├─ GraphLoan.jsx
+   │  │  ├─ Histogramme.jsx
+   │  │  ├─ LoansStats.jsx
+   │  │  ├─ NavBar.jsx
+   │  │  ├─ StatsCard.jsx
+   │  │  └─ Top5.jsx
+   │  └─ SearchBar.jsx
+   ├─ pages/
+   │  ├─ admin/
+   │  │  ├─ BookManage.jsx
+   │  │  ├─ BookUpdateAdmin.jsx
+   │  │  ├─ HeaderAdmin.jsx
+   │  │  ├─ Loans.jsx
+   │  │  ├─ Notifs/
+   │  │  ├─ Pages/
+   │  │  └─ Users.jsx
+   │  ├─ auth/
+   │  │  ├─ Login.jsx
+   │  │  └─ Signup.jsx
+   │  └─ users/
+   │     ├─ BookList.jsx
+   │     ├─ HomePage.jsx
+   │     ├─ LoanPage.jsx
+   │     └─ Reservations.jsx
+   └─ utils/
+      ├─ api/
+      │  ├─ books.js
+      │  ├─ loans.js
+      │  ├─ notification.js
+      │  ├─ notifs.js
+      │  ├─ reservations.js
+      │  └─ users.js
+      ├─ baseURL.js
+      └─ getImgUrl.js
+```
 
 ## 📊 Dashboards & Visualizations
 

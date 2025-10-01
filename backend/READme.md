@@ -2,11 +2,10 @@
 
 This document provides an overview of the main collections and their relationships for a **MongoDB-based library management system**. It includes examples of documents and normalization rules.
 
----
 
 ## 1️⃣ Main Collections and Their Purposes
 
-### **1️⃣ Books**
+### **1 Books**
 
 - **Purpose:** Stores all available books in the library.  
 - **Sample Document:**
@@ -21,15 +20,14 @@ This document provides an overview of the main collections and their relationshi
   "copies": 5
 }
 ````
-
-* **Normalization:** 1NF ✅ (atomic fields), 2NF & 3NF ✅ if no redundancy (no nested borrow lists directly inside the book).
+**Normalization:** 1NF (atomic fields), 2NF & 3NF if no redundancy (no nested borrow lists directly inside the book).
 
 ---
-
-### **2️⃣ Users**
+### **2 Users**
 
 * **Purpose:** Stores all library members and admin accounts.
 * **Sample Document:**
+
 
 ```json
 {
@@ -43,11 +41,10 @@ This document provides an overview of the main collections and their relationshi
 }
 ```
 
-* **Normalization:** 1NF ✅ (all fields atomic), no book/loan redundancy → relations handled via `loans` or `reservations`.
+* **Normalization:** 1NF (all fields atomic), no book/loan redundancy → relations handled via `loans` or `reservations`.
 
----
 
-### **3️⃣ Loans / Borrow**
+### **3 Loans / Borrow**
 
 * **Purpose:** Records each borrowing of a book by a user.
 * **Sample Document:**
@@ -64,11 +61,11 @@ This document provides an overview of the main collections and their relationshi
 }
 ```
 
-* **Normalization:** 1NF ✅, 2NF ✅ (no derived data; borrow count calculated via aggregation), 3NF ✅ (no redundancy of user or book data).
+* **Normalization:** 1NF , 2NF  (no derived data; borrow count calculated via aggregation), 3NF (no redundancy of user or book data).
 
 ---
 
-### **4️⃣ Reservations**
+### **4 Reservations**
 
 * **Purpose:** Manages book reservations before borrowing.
 * **Sample Document:**
@@ -87,7 +84,7 @@ This document provides an overview of the main collections and their relationshi
 
 ---
 
-### **5️⃣ Admins / Super-Admin**
+### **5 Admins / Super-Admin**
 
 * **Purpose:** Manage administrator accounts.
 
@@ -116,7 +113,7 @@ This document provides an overview of the main collections and their relationshi
 
 ---
 
-## 2️⃣ Collection Relationships
+## 2 Collection Relationships
 
 * `loans.bookId` → `books._id`
 * `loans.userId` → `users._id`
@@ -127,7 +124,7 @@ This document provides an overview of the main collections and their relationshi
 
 ---
 
-## 3️⃣ Schematic Overview
+## 3 Schematic Overview
 
 ```
 users (_id, name, email, password, role)

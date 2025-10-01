@@ -1,34 +1,35 @@
-Parfait, on peut te représenter **toute la structure de la base `libraryDB`** en respectant les bonnes pratiques MongoDB et les règles de **normalisation (FN)**, même si MongoDB est NoSQL et qu’on a un peu plus de souplesse qu’en SQL.
+# 📚 MongoDB Library Management System – Collections and Relationships
+
+This document provides an overview of the main collections and their relationships for a **MongoDB-based library management system**. It includes examples of documents and normalization rules.
 
 ---
 
-## 1️⃣ Collections principales et leurs relations
+## 1️⃣ Main Collections and Their Purposes
 
-### **1️⃣ books**
+### **1️⃣ Books**
 
-* **Objectif** : stocke tous les livres disponibles dans la librairie.
-* **Exemple de document** :
-
+- **Purpose:** Stores all available books in the library.  
+- **Sample Document:**
 ```json
 {
   "_id": ObjectId("64f..."),
-  "title": "MongoDB pour les débutants",
+  "title": "MongoDB for Beginners",
   "author": "Jean Dupont",
-  "category": "Informatique",
+  "category": "Computer Science",
   "isbn": "978-1234567890",
   "publishedYear": 2023,
   "copies": 5
 }
-```
+````
 
-* **Règle FN** : 1NF ✅ (chaque champ atomique), 2NF et 3NF OK si pas de redondance (pas de listes imbriquées d’emprunts directement dans le livre).
+* **Normalization:** 1NF ✅ (atomic fields), 2NF & 3NF ✅ if no redundancy (no nested borrow lists directly inside the book).
 
 ---
 
-### **2️⃣ users**
+### **2️⃣ Users**
 
-* **Objectif** : stocke tous les adhérents et les admins.
-* **Exemple de document** :
+* **Purpose:** Stores all library members and admin accounts.
+* **Sample Document:**
 
 ```json
 {
@@ -36,41 +37,41 @@ Parfait, on peut te représenter **toute la structure de la base `libraryDB`** e
   "name": "Alice Martin",
   "email": "alice@email.com",
   "password": "hashed_password",
-  "role": "user", // ou "admin"
+  "role": "user", // or "admin"
   "createdAt": ISODate("2025-09-21T07:00:00Z"),
   "isActive": true
 }
 ```
 
-* **Règle FN** : 1NF ✅ (tous les champs atomiques), pas de redondance de livres/emprunts → les relations sont gérées via `loans` ou `reservations`.
+* **Normalization:** 1NF ✅ (all fields atomic), no book/loan redundancy → relations handled via `loans` or `reservations`.
 
 ---
 
-### **3️⃣ loans / borrow**
+### **3️⃣ Loans / Borrow**
 
-* **Objectif** : enregistre chaque emprunt d’un livre par un utilisateur.
-* **Exemple de document** :
+* **Purpose:** Records each borrowing of a book by a user.
+* **Sample Document:**
 
 ```json
 {
   "_id": ObjectId("64f..."),
-  "bookId": ObjectId("64f..."), // référence vers books._id
-  "userId": ObjectId("64f..."), // référence vers users._id
+  "bookId": ObjectId("64f..."), // reference to books._id
+  "userId": ObjectId("64f..."), // reference to users._id
   "dateBorrowed": ISODate("2025-09-20T09:00:00Z"),
   "dateDue": ISODate("2025-10-04T09:00:00Z"),
-  "dateReturned": null, // null si pas encore rendu
-  "status": "borrowed" // ou "returned", "late"
+  "dateReturned": null, // null if not yet returned
+  "status": "borrowed" // or "returned", "late"
 }
 ```
 
-* **Règle FN** : 1NF ✅, 2NF ✅ (pas de données dérivées, nombre d’emprunts calculable via aggregation), 3NF ✅ (aucune redondance de données utilisateurs ou livres).
+* **Normalization:** 1NF ✅, 2NF ✅ (no derived data; borrow count calculated via aggregation), 3NF ✅ (no redundancy of user or book data).
 
 ---
 
-### **4️⃣ reservations**
+### **4️⃣ Reservations**
 
-* **Objectif** : gérer les réservations de livres avant emprunt.
-* **Exemple de document** :
+* **Purpose:** Manages book reservations before borrowing.
+* **Sample Document:**
 
 ```json
 {
@@ -78,27 +79,29 @@ Parfait, on peut te représenter **toute la structure de la base `libraryDB`** e
   "bookId": ObjectId("64f..."),
   "userId": ObjectId("64f..."),
   "dateReserved": ISODate("2025-09-21T08:00:00Z"),
-  "status": "pending" // ou "fulfilled", "cancelled"
+  "status": "pending" // or "fulfilled", "cancelled"
 }
 ```
 
-* **Règle FN** : même logique que `loans` (relations via ObjectId, pas de duplication).
+* **Normalization:** Same as `loans` (relations via ObjectId, no duplication).
 
 ---
 
-### **5️⃣ admins / super-admin**
+### **5️⃣ Admins / Super-Admin**
 
-* **Objectif** : gérer les comptes administrateurs.
-* **Option 1 : tout dans `users` avec `role`**
+* **Purpose:** Manage administrator accounts.
 
-  * Un champ `role: "admin"` ou `"super-admin"` distingue le niveau.
-* **Option 2 : collection séparée `admins`** (moins courant)
+**Option 1: Single `users` collection with `role` field**
 
-  * Peut contenir uniquement `email`, `password`, `role`.
+* `role: "admin"` or `"super-admin"` distinguishes the level.
 
-**Recommandation** : utiliser **une seule collection `users`** → plus simple pour les permissions et JWT.
+**Option 2: Separate `admins` collection** (less common)
 
-* Exemple super-admin :
+* Could contain only `email`, `password`, and `role`.
+
+**Recommendation:** Use **a single `users` collection** → simplifies permissions and JWT authentication.
+
+* **Sample Super-Admin Document:**
 
 ```json
 {
@@ -113,18 +116,18 @@ Parfait, on peut te représenter **toute la structure de la base `libraryDB`** e
 
 ---
 
-## 2️⃣ Relations entre collections
+## 2️⃣ Collection Relationships
 
 * `loans.bookId` → `books._id`
 * `loans.userId` → `users._id`
 * `reservations.bookId` → `books._id`
 * `reservations.userId` → `users._id`
 
-> MongoDB n’a pas de **join natif**, mais les relations peuvent être gérées via **lookup** pour rapports/agrégations ou via Mongoose `populate`.
+> MongoDB does not support native joins, but relations can be handled using **lookup** in aggregation pipelines or via Mongoose `populate`.
 
 ---
 
-## 3️⃣ Résumé schématique
+## 3️⃣ Schematic Overview
 
 ```
 users (_id, name, email, password, role)
@@ -132,12 +135,7 @@ users (_id, name, email, password, role)
    |--<reservations>--|
 ```
 
-* `role = super-admin` → accès complet (gestion users + livres + rapports).
-* `role = admin` → accès CRUD sur livres/users + rapports.
-* `role = user` → consultation, emprunts, réservations.
+* `role = super-admin` → full access (manage users, books, and reports)
+* `role = admin` → CRUD access on books/users + reports
+* `role = user` → view books, borrow, and reserve
 
----
-
-Si tu veux, je peux te **faire un diagramme visuel style MongoDB/JSON** avec toutes les collections et leurs champs pour que tu aies **un plan clair avant de coder**.
-
-Veux‑tu que je fasse ça ?
